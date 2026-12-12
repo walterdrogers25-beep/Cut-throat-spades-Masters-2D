@@ -203,6 +203,27 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 .gold,.ghost{min-height:62px;font-size:20px;font-weight:bold;padding:14px 18px}
 h2{font-size:32px}
 @media(max-width:520px){.brand{font-size:12px}.top .pill{font-size:18px;padding:12px 13px}.tile span{font-size:31px}#home .bar button{font-size:17px}}
+
+/* Walter Dec12 bigger icons + realistic full-screen room detail */
+.hero{flex:0 0 21dvh!important}.tagline{flex-basis:24px!important;font-size:15px!important}
+.brand{font-size:16px!important}.top .pill{min-height:74px!important;padding:16px 20px!important;font-size:25px!important}
+.tile span{font-size:46px!important;bottom:22px!important}
+#home .bar button{min-height:82px!important;font-size:25px!important;padding:16px 8px!important}
+#home .panel{font-size:21px!important}
+#room{display:flex;flex-direction:column;height:100%;overflow:hidden!important;background:#07031a}
+#room .roomhero{flex:0 0 56dvh!important;width:100%;height:56dvh!important;object-fit:cover;object-position:center 58%;transform:scale(1.14);filter:saturate(1.12) contrast(1.06) brightness(1.02)}
+#room .panel{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:18px 16px;background:linear-gradient(180deg,rgba(7,3,26,.25),#07031a 22%);overflow-y:auto}
+#room .hostrow{display:flex;gap:16px;align-items:center}
+#room .hostrow img{width:104px!important;height:104px!important;border-radius:50%;object-fit:cover;border:4px solid #ffd76a}
+#room h2{font-size:46px!important;margin:0;line-height:1.05}
+#room .panel p{font-size:24px!important;line-height:1.35;margin:6px 0}
+#room .bar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0}
+#room .bar button{min-height:84px!important;font-size:26px!important;font-weight:bold}
+#room .roomsong{grid-column:1/-1;margin:4px 0}
+#room .roomsong b{font-size:24px}
+#room .roomsong iframe{height:230px!important}
+.tablewrap{background-position:center 60%!important;filter:saturate(1.08) contrast(1.04)}
+@media(max-width:520px){.brand{font-size:13px!important}.top .pill{font-size:22px!important;padding:14px 15px!important;min-height:68px!important}.tile span{font-size:40px!important}#home .bar button{font-size:21px!important}#room h2{font-size:40px!important}#room .panel p{font-size:22px!important}}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
