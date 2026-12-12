@@ -1,0 +1,324 @@
+[
+  {
+    "number": 1,
+    "room": "Grand Lobby",
+    "title": "Grand Lobby (Cut Throat Spades Masters)",
+    "duration": "0:40",
+    "suno_url": "https://suno.com/song/b7bf5ec6-46d2-4746-ada8-f5d9ead753b9"
+  },
+  {
+    "number": 2,
+    "room": "Main Game Room",
+    "title": "Main Game Room (Cut Throat Spades Masters)",
+    "duration": "0:36",
+    "suno_url": "https://suno.com/song/f55930f9-7061-4cc6-ac9e-304ee559631e"
+  },
+  {
+    "number": 3,
+    "room": "Trophy Room",
+    "title": "Trophy Room (Cut Throat Spades Masters)",
+    "duration": "0:45",
+    "suno_url": "https://suno.com/song/a21c2a24-7515-4c0b-9afb-826b76dff0f6"
+  },
+  {
+    "number": 4,
+    "room": "Luxury Lounge",
+    "title": "Luxury Lounge (Cut Throat Spades Masters)",
+    "duration": "0:38",
+    "suno_url": "https://suno.com/song/a41947f3-3839-43ba-a5a3-5c572cd43ee2"
+  },
+  {
+    "number": 5,
+    "room": "VIP Bar & Lounge",
+    "title": "VIP Bar & Lounge (Cut Throat Spades Masters)",
+    "duration": "0:31",
+    "suno_url": "https://suno.com/song/cc047781-ab6a-425c-9d9f-236adec24625"
+  },
+  {
+    "number": 6,
+    "room": "Hall of Masters",
+    "title": "Hall of Masters (Cut Throat Spades Masters)",
+    "duration": "1:01",
+    "suno_url": "https://suno.com/song/8ecc1777-b17e-4316-afed-482242c4d2c7"
+  },
+  {
+    "number": 7,
+    "room": "World Championship Arena",
+    "title": "World Championship Arena (Cut Throat Spades Masters)",
+    "duration": "0:42",
+    "suno_url": "https://suno.com/song/db10061c-37a3-4160-b8ff-1052fce83e10"
+  },
+  {
+    "number": 8,
+    "room": "Personal Master Suite",
+    "title": "Personal Master Suite (Cut Throat Spades Masters)",
+    "duration": "0:32",
+    "suno_url": "https://suno.com/song/6004f9a6-5988-40e7-8cfb-00c0470765c7"
+  },
+  {
+    "number": 9,
+    "room": "Massage & Spa",
+    "title": "Massage & Spa (Cut Throat Spades Masters)",
+    "duration": "0:45",
+    "suno_url": "https://suno.com/song/14463336-c0ac-4923-89ae-dcaf560b89e8"
+  },
+  {
+    "number": 10,
+    "room": "Butler Service",
+    "title": "Butler Service (Cut Throat Spades Masters)",
+    "duration": "0:50",
+    "suno_url": "https://suno.com/song/3d6b0388-dfc9-4801-882a-22fbcb15f7c0"
+  },
+  {
+    "number": 11,
+    "room": "Private Dining",
+    "title": "Private Dining (Cut Throat Spades Masters)",
+    "duration": "0:39",
+    "suno_url": "https://suno.com/song/05b8727b-7c34-4db0-a9f9-4907e40afd46"
+  },
+  {
+    "number": 12,
+    "room": "Champagne Bar",
+    "title": "Champagne Bar (Cut Throat Spades Masters)",
+    "duration": "0:33",
+    "suno_url": "https://suno.com/song/4cecf54c-a8ee-4048-bb7e-c5774226779e"
+  },
+  {
+    "number": 13,
+    "room": "Masters Bar",
+    "title": "Masters Bar (Cut Throat Spades Masters)",
+    "duration": "0:40",
+    "suno_url": "https://suno.com/song/8e9d94d0-c967-4cdd-a93d-bea0c7492d2a"
+  },
+  {
+    "number": 14,
+    "room": "Private Game Rooms",
+    "title": "Private Game Rooms (Cut Throat Spades Masters)",
+    "duration": "0:56",
+    "suno_url": "https://suno.com/song/0ada4a15-6a0f-4c98-b630-8a77930d71dc"
+  },
+  {
+    "number": 15,
+    "room": "Master Alliance Gallery",
+    "title": "Master Alliance Gallery (Cut Throat Spades Masters)",
+    "duration": "0:48",
+    "suno_url": "https://suno.com/song/2d71a48d-fc48-45d9-9b7e-afc591b77e3b"
+  },
+  {
+    "number": 16,
+    "room": "Rivalry Display",
+    "title": "Rivalry Display (Cut Throat Spades Masters)",
+    "duration": "0:30",
+    "suno_url": "https://suno.com/song/0fd87add-be07-409f-b119-da2afa5ef60d"
+  },
+  {
+    "number": 17,
+    "room": "World Championship Hall",
+    "title": "World Championship Hall (Cut Throat Spades Masters)",
+    "duration": "0:36",
+    "suno_url": "https://suno.com/song/99ece9d8-452d-496c-b718-a0b4feb87b91"
+  },
+  {
+    "number": 18,
+    "room": "Cigar Lounge",
+    "title": "Cigar Lounge (Cut Throat Spades Masters)",
+    "duration": "0:41",
+    "suno_url": "https://suno.com/song/a6c5148a-9769-4c2b-a4d9-c53dbf7c9299"
+  },
+  {
+    "number": 19,
+    "room": "Replay Theatre",
+    "title": "Replay Theatre (Cut Throat Spades Masters)",
+    "duration": "0:35",
+    "suno_url": "https://suno.com/song/8aeb3dcb-a7d9-4e9d-97f0-3678ddb12d32"
+  },
+  {
+    "number": 20,
+    "room": "Sky Terrace",
+    "title": "Sky Terrace (Cut Throat Spades Masters)",
+    "duration": "0:46",
+    "suno_url": "https://suno.com/song/99d11d4d-efbd-4553-9f93-defc1318e74e"
+  },
+  {
+    "number": 21,
+    "room": "World Tour Gallery",
+    "title": "World Tour Gallery (Cut Throat Spades Masters)",
+    "duration": "0:34",
+    "suno_url": "https://suno.com/song/b00a617f-edcf-4cf5-bfa3-1c245ac9cd89"
+  },
+  {
+    "number": 22,
+    "room": "Masters Entrance",
+    "title": "Masters Entrance (Cut Throat Spades Masters)",
+    "duration": "0:33",
+    "suno_url": "https://suno.com/song/0b516340-c9ec-4c33-b3fd-fa835a0e271c"
+  },
+  {
+    "number": 23,
+    "room": "Paris",
+    "title": "Paris (Cut Throat Spades Masters)",
+    "duration": "0:32",
+    "suno_url": "https://suno.com/song/8d5190cc-3825-4e5c-91d4-6f8bc3c43ef7"
+  },
+  {
+    "number": 24,
+    "room": "London",
+    "title": "London (Cut Throat Spades Masters)",
+    "duration": "0:59",
+    "suno_url": "https://suno.com/song/814d6846-7b32-4f12-bee0-eaf7f4349638"
+  },
+  {
+    "number": 25,
+    "room": "Rome",
+    "title": "Rome (Cut Throat Spades Masters)",
+    "duration": "0:38",
+    "suno_url": "https://suno.com/song/0af2e1e8-3439-4b22-9880-241fedd764ae"
+  },
+  {
+    "number": 26,
+    "room": "Cairo",
+    "title": "Cairo (Cut Throat Spades Masters)",
+    "duration": "0:47",
+    "suno_url": "https://suno.com/song/d16fec94-efc8-4d0a-a2b5-f07c8caca834"
+  },
+  {
+    "number": 27,
+    "room": "Tokyo",
+    "title": "Tokyo (Cut Throat Spades Masters)",
+    "duration": "0:41",
+    "suno_url": "https://suno.com/song/277f76ca-9bf4-40e2-88c1-1fb3628d58fd"
+  },
+  {
+    "number": 28,
+    "room": "New York",
+    "title": "New York (Cut Throat Spades Masters)",
+    "duration": "0:27",
+    "suno_url": "https://suno.com/song/69f1b459-c716-47d9-98ef-7ea808be1e2a"
+  },
+  {
+    "number": 29,
+    "room": "Las Vegas",
+    "title": "Las Vegas (Cut Throat Spades Masters)",
+    "duration": "0:32",
+    "suno_url": "https://suno.com/song/b68229b4-12ec-41e7-b875-526151587ab8"
+  },
+  {
+    "number": 30,
+    "room": "Venice",
+    "title": "Venice (Cut Throat Spades Masters)",
+    "duration": "0:40",
+    "suno_url": "https://suno.com/song/39e646ff-54ea-433f-bb72-89209fa1812b"
+  },
+  {
+    "number": 31,
+    "room": "Dubai",
+    "title": "Dubai (Cut Throat Spades Masters)",
+    "duration": "0:22",
+    "suno_url": "https://suno.com/song/10e3619d-29ab-4751-b230-2fdc0a10e278"
+  },
+  {
+    "number": 32,
+    "room": "Rio",
+    "title": "Rio (Cut Throat Spades Masters)",
+    "duration": "0:42",
+    "suno_url": "https://suno.com/song/2aa140ed-1122-4e5a-9b77-5f5509393b9f"
+  },
+  {
+    "number": 33,
+    "room": "Sydney",
+    "title": "Sydney (Cut Throat Spades Masters)",
+    "duration": "0:48",
+    "suno_url": "https://suno.com/song/ec3f3909-5d81-4b21-8c41-6d473851ee01"
+  },
+  {
+    "number": 34,
+    "room": "Moscow",
+    "title": "Moscow (Cut Throat Spades Masters)",
+    "duration": "0:31",
+    "suno_url": "https://suno.com/song/c8b93e51-871f-45ca-bf9b-db4f86e39b37"
+  },
+  {
+    "number": 35,
+    "room": "Mumbai",
+    "title": "Mumbai (Cut Throat Spades Masters)",
+    "duration": "1:06",
+    "suno_url": "https://suno.com/song/5f1b1453-54da-4544-af03-3a53a30678db"
+  },
+  {
+    "number": 36,
+    "room": "Hong Kong",
+    "title": "Hong Kong (Cut Throat Spades Masters)",
+    "duration": "0:44",
+    "suno_url": "https://suno.com/song/7a3b2b33-414a-4928-81d8-ef7ebb2411ab"
+  },
+  {
+    "number": 37,
+    "room": "Athens",
+    "title": "Athens (Cut Throat Spades Masters)",
+    "duration": "0:31",
+    "suno_url": "https://suno.com/song/852287df-676e-451a-a604-2f8d1507271a"
+  },
+  {
+    "number": 38,
+    "room": "Switzerland",
+    "title": "Switzerland (Cut Throat Spades Masters)",
+    "duration": "0:28",
+    "suno_url": "https://suno.com/song/ece77ba4-6815-4fc3-a2b7-ffdaa8fbfe0d"
+  },
+  {
+    "number": 39,
+    "room": "Caribbean",
+    "title": "Caribbean (Cut Throat Spades Masters)",
+    "duration": "0:50",
+    "suno_url": "https://suno.com/song/8c65f908-88c3-4e17-8d54-810a1e80de1d"
+  },
+  {
+    "number": 40,
+    "room": "New Orleans",
+    "title": "New Orleans (Cut Throat Spades Masters)",
+    "duration": "0:36",
+    "suno_url": "https://suno.com/song/78638ec5-cf65-43a3-ad28-bb8d6d40c951"
+  },
+  {
+    "number": 41,
+    "room": "Marrakech",
+    "title": "Marrakech (Cut Throat Spades Masters)",
+    "duration": "0:48",
+    "suno_url": "https://suno.com/song/5b9ae64a-b35b-49d6-9619-14e625586170"
+  },
+  {
+    "number": 42,
+    "room": "Singapore",
+    "title": "Singapore (Cut Throat Spades Masters)",
+    "duration": "0:42",
+    "suno_url": "https://suno.com/song/5bb953b1-2912-41aa-80ab-0a6595eab7a3"
+  },
+  {
+    "number": 43,
+    "room": "Antarctica",
+    "title": "Antarctica (Cut Throat Spades Masters)",
+    "duration": "0:22",
+    "suno_url": "https://suno.com/song/447949a4-1b67-490d-b3a3-2693768e63e9"
+  },
+  {
+    "number": 44,
+    "room": "Lunar Outpost",
+    "title": "Lunar Outpost (Cut Throat Spades Masters)",
+    "duration": "0:34",
+    "suno_url": "https://suno.com/song/34a62d60-dd36-42d3-aabd-e9ec83c40059"
+  },
+  {
+    "number": 45,
+    "room": "ISS",
+    "title": "ISS (Cut Throat Spades Masters)",
+    "duration": "0:40",
+    "suno_url": "https://suno.com/song/a351fed6-9c3c-4d35-a61c-17e1dfff192d"
+  },
+  {
+    "number": 46,
+    "room": "Headquarters Exterior",
+    "title": "Headquarters Exterior (Cut Throat Spades Masters)",
+    "duration": "0:43",
+    "suno_url": "https://suno.com/song/f5f174e9-0096-4958-b931-1c5c43aaf2df"
+  }
+]

@@ -1,131 +1,79 @@
-<!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | Cut Throat Spades Masters 2D</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-webgl-logo"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Cut Throat Spades Masters 2D</div>
-      </div>
-    </div>
-    <script>
-
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      var warningBanner = document.querySelector("#unity-warning");
-
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
-
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/webgl.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/webgl.data.unityweb",
-        frameworkUrl: buildUrl + "/webgl.framework.js.unityweb",
-        codeUrl: buildUrl + "/webgl.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Tail Chase Media",
-        productName: "Cut Throat Spades Masters 2D",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        container.className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
-      }
-
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                loadingBar.style.display = "none";
-                fullscreenButton.onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-              }).catch((message) => {
-                alert(message);
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cut Throat Spades Masters</title><meta name="theme-color" content="#07031a"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#07031a;color:#f5e7c6}button{font:inherit;cursor:pointer}.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(7,3,26,.94);border-bottom:1px solid #c9a227}.brand{color:#ffd76a;font-weight:bold;letter-spacing:1px}.pill{background:#1b0f3d;color:#ffd76a;border:1px solid #c9a227;border-radius:999px;padding:7px 12px}.hero{position:relative}.hero img{width:100%;display:block;max-height:52vh;object-fit:contain;background:#030514}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}.tile{position:relative;border:2px solid #c9a227;border-radius:18px;overflow:hidden;padding:0;background:#111;min-height:150px}.tile img{width:100%;height:150px;object-fit:cover;display:block;filter:brightness(.75)}.tile span{position:absolute;inset:auto 0 12px;text-align:center;font-size:26px;font-weight:bold;color:#fff;text-shadow:0 2px 8px #000}.bar{display:flex;gap:10px;padding:0 14px 14px;flex-wrap:wrap}.gold{background:linear-gradient(#ffe58a,#c9a227);border:0;border-radius:12px;padding:12px 16px;font-weight:bold;color:#201400}.ghost{background:#160b36;color:#ffd76a;border:1px solid #c9a227;border-radius:12px;padding:11px 15px}h2{padding:0 14px;color:#ffd76a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 24px}.card{position:relative;border:1px solid #c9a227;border-radius:16px;overflow:hidden;background:#111;padding:0;text-align:left;color:#fff}.card img{width:100%;height:150px;object-fit:cover;display:block}.card .meta{position:absolute;inset:auto 0 0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92))}.card b{font-size:17px}.small{font-size:12px;color:#ffe9a8}.hidden{display:none!important}.roomhero{width:100%;height:46vh;object-fit:cover}.panel{padding:14px}.tablewrap{position:relative;min-height:100svh;background-size:cover;background-position:center;overflow:hidden}.shade{position:absolute;inset:0;background:rgba(0,0,0,.38)}.seat{position:absolute;z-index:3;text-align:center;width:31%}.seat img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #ffd76a}.seat .nm{background:rgba(0,0,0,.75);border:1px solid #c9a227;border-radius:10px;padding:3px;font-size:13px}.north{top:54px;left:34%}.west{top:34%;left:2%}.east{top:34%;right:2%}.south{bottom:118px;left:34%}.south img{width:64px;height:64px}.felt{position:absolute;z-index:2;left:17%;right:17%;top:30%;height:34%;border-radius:50%;background:radial-gradient(#2a2a32,#050505);border:6px solid #8a6a14;box-shadow:0 0 40px #000}.trick{position:absolute;z-index:4;left:50%;top:47%;transform:translate(-50%,-50%);display:flex;gap:6px}.pcard{width:52px;height:74px;background:#fff;color:#111;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;box-shadow:0 4px 12px #000}.red{color:#c00}.hand{position:absolute;z-index:5;bottom:8px;left:0;right:0;display:flex;justify-content:center;overflow-x:auto;padding:6px}.hcard{flex:0 0 46px;height:70px;margin-left:-12px;background:#fff;color:#111;border:2px solid #999;border-radius:7px;font-size:19px;font-weight:bold}.hcard:first-child{margin-left:0}.hcard:disabled{opacity:.45}.status{position:absolute;z-index:6;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px}.status div,.commentary{background:rgba(0,0,0,.78);border:1px solid #c9a227;border-radius:12px;padding:8px}.commentary{position:absolute;z-index:6;left:8px;bottom:92px;max-width:62%;display:flex;gap:8px;align-items:center}.commentary img{width:44px;height:44px;border-radius:50%;object-fit:cover}.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}.box{background:#12082e;border:2px solid #c9a227;border-radius:18px;padding:18px;max-width:560px;width:100%;max-height:90vh;overflow:auto}.bidrow{display:flex;flex-wrap:wrap;gap:8px}.zoom{text-align:center}.zoom .pcard{width:130px;height:185px;font-size:54px;margin:12px auto}.chatlog{height:220px;overflow:auto;background:#08031c;border-radius:12px;padding:10px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #c9a227;background:#08031c;color:#fff}.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shop button{text-align:left}@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.card img{height:128px}.seat img{width:74px;height:74px}}
+</style></head><body>
+<header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">Chat</button> <button class="pill" onclick="show('settings')">Settings</button> <span class="pill" id="tokens"></span></div></header>
+<main id="home">
+<section class="hero"><img src="assets/title-logo-uncropped.jpg" alt="Cut Throat Spades Masters"></section>
+<div class="tiles">
+<button class="tile" onclick="startGame('solo',ROOMS[1])"><img src="assets/club-private-game-rooms.jpg"><span>SOLO</span></button>
+<button class="tile" onclick="startGame('team',ROOMS[1])"><img src="assets/club-main-game-room.jpg"><span>TEAM</span></button>
+<button class="tile" onclick="show('tour')"><img src="assets/club-world-tour-lounge.jpg"><span>WORLD TOUR</span></button>
+<button class="tile" onclick="show('club')"><img src="assets/room-grand-lobby-fountain.jpg"><span>CLUB ROOMS</span></button></div>
+<div class="bar"><button class="gold" id="songBtn" onclick="toggleSong()">▶ Cutthroat at the Table</button><button class="ghost" onclick="show('shop')">Gifts & Butler</button><button class="ghost" onclick="show('trophy')">Trophy Room</button></div>
+<p class="panel">Target 250 · Minimum bid 3 · No nil · No bags · AI never reneges. Every room is a token stage — harder and costlier as you climb.</p>
+</main>
+<section id="club" class="hidden"><h2>Club Rooms — 22 + Prison + Headquarters</h2><div class="bar"><button class="ghost" onclick="show('home')">← Club</button></div><div class="grid" id="clubGrid"></div></section>
+<section id="tour" class="hidden"><h2>World Tour — 23 Stages</h2><div class="bar"><button class="ghost" onclick="show('home')">← Club</button></div><div class="grid" id="tourGrid"></div></section>
+<section id="room" class="hidden"></section>
+<section id="game" class="hidden"></section>
+<section id="chat" class="hidden panel"><h2>Chat</h2><div class="chatlog" id="chatlog"></div><p><input id="chatin" placeholder="Message the club…"></p><button class="gold" onclick="sendChat()">Send</button> <button class="ghost" onclick="show('home')">Back</button></section>
+<section id="settings" class="hidden panel"><h2>Settings</h2><p><label><input type="checkbox" id="musicOn" checked style="width:auto"> Music</label></p><p>Camera locked to your seat. No Hint. No Auto Play. No Pass.</p><button class="gold" onclick="localStorage.clear();location.reload()">Reset tokens & progress</button> <button class="ghost" onclick="show('home')">Back</button></section>
+<section id="shop" class="hidden panel"><h2>Gifts & Butler Service</h2><div class="shop" id="shopGrid"></div><h3>Buy tokens</h3><p>Cash App <b>$CTCMediaLLC</b></p><p><a style="color:#ffd76a" href="https://www.paypal.com/ncp/payment/PLB-9W32665WXY5K" target="_blank" rel="noopener">PayPal token payment</a></p><button class="ghost" onclick="show('home')">Back</button></section>
+<section id="trophy" class="hidden"><img class="roomhero" src="assets/club-trophy-room.jpg"><div class="panel"><h2>Trophy Room</h2><p>Records, halls, flashing names, leaderboards — and the Wall of Shame for egged players. Not a game room.</p><div id="records"></div><button class="ghost" onclick="show('home')">Back</button></div></section>
+<div id="modal" class="hidden"></div><audio id="titleAudio" src="assets/title-song.mp3" loop preload="none"></audio>
+<script>
+const A='assets/';
+const CLUB=[['Grand Lobby','room-grand-lobby-fountain','Zora Bennett'],['Main Game Room','club-main-game-room','Rafael Torres'],['Private Game Rooms','club-private-game-rooms','Priya Nair'],['Hall of Masters','club-hall-of-masters','Claire Dubois'],['Trophy Room','club-trophy-room','Zora Bennett'],['Championship Arena','club-championship-arena','Andre Baptiste'],['Luxury Lounge','club-luxury-lounge','Lena Vasquez'],['VIP Bar & Lounge','club-vip-bar-lounge','Priya Nair'],['Champagne Bar','club-champagne-bar','Claire Dubois'],['Cigar Lounge','club-cigar-lounge','Andre Baptiste'],['Massage & Spa','club-massage-spa','Lena Vasquez'],['Personal Master Suite','club-personal-master-suite','Zora Bennett'],['Butler Service','club-butler-service','Andre Baptiste'],['Private Dining','club-private-dining','Priya Nair'],['Replay Theatre','club-replay-theatre','Claire Dubois'],['World Tour Gallery','club-world-tour-gallery','Lena Vasquez'],['Sky Terrace','club-sky-terrace','Zora Bennett'],['Master Alliance Gallery','club-master-alliance-gallery','Andre Baptiste'],['Rivalry Display','club-rivalry-display','Priya Nair'],['World Championship Hall','club-world-championship-hall','Claire Dubois'],['Masters Entrance','club-masters-entrance','Lena Vasquez'],['World Tour Lounge','club-world-tour-lounge','Zora Bennett'],['Prison Day Room','prison-day-room','Lena Vasquez'],['Headquarters Exterior','club-headquarters-exterior','Andre Baptiste']];
+const TOUR=[['Paris','tour-01-paris-salon'],['London','tour-02-london-crown-room'],['Rome','tour-03-rome-imperial-table'],['Cairo','tour-04-cairo-royal-chamber'],['Tokyo','tour-05-tokyo-neon-lounge'],['New York','tour-06-new-york-grand-suite'],['Las Vegas','tour-07-las-vegas-high-stakes'],['Venice','tour-08-venice-masked-salon'],['Dubai','tour-09-dubai-gold-room'],['Rio','tour-10-rio-carnival-club'],['Sydney','tour-11-sydney-harbor-table'],['Moscow','tour-12-moscow-winter-palace'],['Mumbai','tour-13-mumbai-maharaja-room'],['Hong Kong','tour-14-hong-kong-dragon-hall'],['Athens','tour-15-athens-olympian-lounge'],['Switzerland','tour-16-swiss-alpine-retreat'],['Caribbean','tour-17-caribbean-private-island'],['New Orleans','tour-18-new-orleans-jazz-parlor'],['Marrakech','tour-19-marrakech-lantern-room'],['Singapore','tour-20-singapore-skyline-club'],['Antarctica','tour-21-antarctic-expedition'],['Lunar Outpost','tour-22-lunar-outpost'],['ISS','tour-23-iss-station']];
+const ROOMS=CLUB.map((r,i)=>({name:r[0],img:r[1],host:r[2],entry:i*25,stage:i+1}));
+const TOURROOMS=TOUR.map((r,i)=>({name:r[0],img:r[1],host:'World Tour Host',entry:100+i*50,stage:i+1}));
+let songs=[];fetch(A+'songs.json').then(r=>r.json()).then(x=>songs=x).catch(()=>{});
+let tokens=+localStorage.getItem('ctsm_tokens')||3125;
+function saveTokens(){localStorage.setItem('ctsm_tokens',tokens);document.getElementById('tokens').textContent=tokens+' tokens'}saveTokens();
+function show(id){['home','club','tour','room','game','chat','settings','shop','trophy'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);if(id==='trophy')records()}
+function card(r,i,list){return `<button class="card" onclick="openRoom('${list}',${i})"><img loading="lazy" src="${A+r.img}.jpg"><div class="meta"><b>${r.name}</b><div class="small">Stage ${r.stage} · ${r.entry} tokens · Host ${r.host}</div></div></button>`}
+clubGrid.innerHTML=ROOMS.map((r,i)=>card(r,i,'club')).join('');tourGrid.innerHTML=TOURROOMS.map((r,i)=>card(r,i,'tour')).join('');
+function songFor(name){let s=songs.find(x=>x.room===name||x.room.startsWith(name));return s?s.suno_url:''}
+function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];let s=songFor(r.name);room.innerHTML=`<img class="roomhero" src="${A+r.img}.jpg"><div class="panel"><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit.</p>':''}<div class="bar"><button class="gold" onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${s?`<a class="ghost" href="${s}" target="_blank" rel="noopener">♪ Room Song</a>`:''}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
+function toggleSong(){let a=titleAudio;if(!musicOn.checked)return;if(a.paused){a.play();songBtn.textContent='⏸ Cutthroat at the Table'}else{a.pause();songBtn.textContent='▶ Cutthroat at the Table'}}
+const SHOP=[['Rose',50],['Drink',100],['Flowers',150],['Butler Drinks',50],['Cigars',75],['Room Service',100],['Massage',150]];
+shopGrid.innerHTML=SHOP.map(x=>`<button class="ghost" onclick="buy('${x[0]}',${x[1]})"><b>${x[0]}</b><br>${x[1]} tokens</button>`).join('');
+function buy(n,p){if(tokens<p)return alert('Not enough tokens');tokens-=p;saveTokens();alert(n+' ordered — service on its way. Winner wins a gift.')}
+function sendChat(){let v=chatin.value.trim();if(!v)return;chatlog.innerHTML+=`<p><b>You:</b> ${v.replace(/</g,'&lt;')}</p><p><b>Rafael:</b> Cutthroat game — we not for the weak.</p>`;chatin.value=''}
+function records(){let w=localStorage.getItem('ctsm_wins')||0;document.getElementById('records').innerHTML=`<p>Your wins: <b>${w}</b></p><p>Wall of Shame: egged players appear here.</p>`}
+// GAME
+const PLAYERS=[{name:'You',seat:'south',img:'portrait-darius-cole'},{name:'Kenji Tanaka',seat:'west',img:'kenji-tanaka-seated-west'},{name:'Darius Cole',seat:'north',img:'darius-cole-seated-north'},{name:'Diego Fuentes',seat:'east',img:'diego-fuentes-seated-east'}];
+let G=null,timerInt=null;
+function startGame(mode,room){if(tokens<room.entry)return alert('Not enough tokens for this stage');tokens-=room.entry;saveTokens();G={mode,room,scores:mode==='team'?[0,0]:[0,0,0,0],handNo:0,dealer:3,fails:[0,0]};show('game');newHand()}
+function deck(){let d=[];for(let s=0;s<4;s++)for(let v=2;v<=14;v++)d.push({s,v});for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function newHand(){G.handNo++;G.dealer=(G.dealer+3)%4;let d=deck();G.hands=[[],[],[],[]];for(let i=0;i<52;i++)G.hands[(G.dealer+3-i%4+4)%4].push(d[i]);G.hands.forEach(h=>h.sort((a,b)=>a.s-b.s||b.v-a.v));G.bids=[null,null,null,null];G.books=[0,0,0,0];G.trick=[];G.leader=(G.dealer+3)%4;G.turn=G.leader;G.history=[];renderGame();ritual()}
+function ritual(){let cutter=(G.dealer+1)%4;modalShow(`<h2>Dealing Ritual</h2><p>${PLAYERS[G.dealer].name} deals counterclockwise. ${PLAYERS[cutter].name} behind the dealer cuts.</p><p>Shuffle… <b id="shuf">10</b></p><div class="bar"><button class="gold" onclick="stopShuffle()">STOP</button></div><label>Cut meter 1–51 <input type="range" min="1" max="51" value="26" id="cut"></label>`);let n=10;G.shufInt=setInterval(()=>{n--;let e=document.getElementById('shuf');if(e)e.textContent=n;if(n<=0)stopShuffle()},350)}
+function stopShuffle(){clearInterval(G.shufInt);closeModal();bidding()}
+function aiBid(p){let h=G.hands[p],est=0;h.forEach(c=>{if(c.s===3&&c.v>=11)est+=1;else if(c.s===3)est+=.45;else if(c.v===14)est+=.9;else if(c.v===13)est+=.55});return Math.max(3,Math.min(10,Math.round(est)))}
+function bidding(){let order=[0,1,2,3].map(i=>(G.leader+i)%4);if(G.mode==='team'){G.teamBids=[null,null];order.forEach(p=>{if(p!==0)G.bids[p]=aiBid(p)});G.teamBids[1]=Math.max(4,G.bids[1]+G.bids[3]);renderGame();bidPrompt(true);return}order.forEach(p=>{if(p!==0)G.bids[p]=aiBid(p)});renderGame();bidPrompt(false)}
+function bidPrompt(team){let min=team?4:3;modalShow(`<h2>${team?'Combined Team Bid':'Your Bid'} — <span id="bt">15</span>s</h2><p>${team?'Second partner states the team TOTAL. Minimum combined 4. 10+ doubles.':'Minimum 3. No nil. Made 7+ pays bid ×20.'}</p><div class="bidrow">${Array.from({length:11},(_,i)=>i+min).map(n=>`<button class="gold" onclick="setBid(${n})">${n}</button>`).join('')}</div>`);startTimer('bt',()=>setBid(min))}
+function setBid(n){clearInterval(timerInt);closeModal();if(G.mode==='team'){G.teamBids[0]=n;G.bids[0]=Math.ceil(n/2);G.bids[2]=n-G.bids[0]}else G.bids[0]=n;G.turn=G.leader;renderGame();maybeAI()}
+function legal(p){let h=G.hands[p];if(!G.trick.length)return h;let led=G.trick[0].card.s,f=h.filter(c=>c.s===led||c.s===3);return f.length?f:h}
+function aiCard(p){let L=legal(p),led=G.trick[0]?.card.s;let sorted=[...L].sort((a,b)=>a.v-b.v);if(!G.trick.length){let aces=L.filter(c=>c.v===14&&c.s!==3);return aces[0]||sorted.find(c=>c.s!==3)||sorted[0]}let win=currentWinner();let partner=G.mode==='team'&&((p+2)%4===win);if(partner)return sorted[0];let beat=L.filter(c=>beats(c,G.trick.find(t=>t.p===win).card,led)).sort((a,b)=>a.v-b.v);return beat[0]||sorted[0]}
+function beats(c,w,led){if(c.s===3&&w.s!==3)return true;if(c.s!==w.s)return false;return c.v>w.v}
+function currentWinner(){let led=G.trick[0].card.s,w=G.trick[0];G.trick.forEach(t=>{if(beats(t.card,w.card,led))w=t});return w.p}
+function maybeAI(){if(!G||G.hands.every(h=>!h.length))return;if(G.turn!==0)setTimeout(()=>{if(G&&G.turn!==0)playCard(G.turn,aiCard(G.turn))},650);else startPlayTimer()}
+function startPlayTimer(){renderGame();startTimer('pt',()=>{let L=legal(0);let led=G.trick[0]?.card.s;let c=L.filter(x=>x.s===led).sort((a,b)=>a.v-b.v)[0]||[...L].sort((a,b)=>a.v-b.v)[0];playCard(0,c)})}
+function startTimer(id,fn){clearInterval(timerInt);let n=15;timerInt=setInterval(()=>{n--;let e=document.getElementById(id);if(e)e.textContent=n;if(n<=0){clearInterval(timerInt);fn()}},1000)}
+function playCard(p,card){clearInterval(timerInt);let before=[...G.hands[p]];G.hands[p]=G.hands[p].filter(c=>c!==card);G.trick.push({p,card});G.history.push({p,card,led:G.trick[0].card.s,before});zoom(p,card);renderGame();setTimeout(()=>{closeModal();if(G.trick.length===4){let w=currentWinner();G.books[w]++;G.leader=w;G.turn=w;G.trick=[];renderGame();if(G.hands.every(h=>!h.length))return scoreHand();maybeAI()}else{G.turn=(p+3)%4;renderGame();maybeAI()}},900)}
+function humanPlay(i){if(G.turn!==0)return;let c=G.hands[0][i];if(!legal(0).includes(c))return alert('Follow suit — or cut with a spade, spades are playable anytime.');playCard(0,c)}
+function renig(){let bad=G.history.find(h=>h.card.s!==h.led&&h.before.some(c=>c.s===h.led));if(bad){G.books[bad.p]=Math.max(0,G.books[bad.p]-4);alert('RENIG! '+PLAYERS[bad.p].name+' loses 4 books.')}else{G.books[0]=Math.max(0,G.books[0]-4);alert('False call — you lose 4 books. AI never reneges.')}renderGame()}
+function scoreHand(){let msg='';if(G.mode==='solo'){for(let p=0;p<4;p++){let b=G.bids[p],bk=G.books[p];if(bk===0){G.scores[p]=G.scores[p]<b?G.scores[p]-b:0}else if(bk>=b)G.scores[p]+=b*(b>=7?20:10);else G.scores[p]-=b*10}msg=PLAYERS.map((x,i)=>`${x.name}: bid ${G.bids[i]} books ${G.books[i]} score ${G.scores[i]}`).join('<br>');let instant=G.handNo===1&&G.bids.findIndex((b,i)=>b>=7&&G.books[i]>=b);let win=instant>=0?instant:(Math.max(...G.scores)>=250&&G.scores.filter(s=>s===Math.max(...G.scores)).length===1?G.scores.indexOf(Math.max(...G.scores)):-1);if(win>=0)return endGame(PLAYERS[win].name+' wins!',msg)}else{let tb=[G.books[0]+G.books[2],G.books[1]+G.books[3]];for(let t=0;t<2;t++){let b=G.teamBids[t];if(tb[t]>=b){G.scores[t]+=b*(b>=10?20:10);G.fails[t]=0}else{G.scores[t]-=b*10;G.fails[t]++}}msg=`Your team: bid ${G.teamBids[0]} books ${tb[0]} score ${G.scores[0]}<br>Opponents: bid ${G.teamBids[1]} books ${tb[1]} score ${G.scores[1]}`;if(G.teamBids[0]>=11&&tb[0]===13)return endGame('BOSTON! Your team wins!',msg);if(G.teamBids[1]>=11&&tb[1]===13)return endGame('BOSTON — opponents win.',msg);if(G.handNo===1&&G.teamBids[0]>=10&&tb[0]>=G.teamBids[0])return endGame('Instant win — first-hand 10+ made!',msg);if(G.fails[0]>=2)return endGame('Two consecutive failed hands — your team loses.',msg);if(G.fails[1]>=2)return endGame('Opponents failed twice — your team wins!',msg);if(Math.max(...G.scores)>=250&&G.scores[0]!==G.scores[1])return endGame(G.scores[0]>G.scores[1]?'Your team wins!':'Opponents win.',msg)}
+modalShow(`<h2>Hand ${G.handNo} scored</h2><p>${msg}</p><button class="gold" onclick="closeModal();newHand()">Next hand</button>`)}
+function endGame(t,msg){if(/You|Your team/.test(t))localStorage.setItem('ctsm_wins',(+localStorage.getItem('ctsm_wins')||0)+1);modalShow(`<h2>${t}</h2><p>${msg}</p><button class="gold" onclick="closeModal();show('home')">Club</button> <button class="ghost" onclick="closeModal();startGame('${G.mode}',${JSON.stringify(G.room)})">Rematch</button>`)}
+function cardTxt(c){return ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][c.v-2]+'♣♦♥♠'[c.s]}
+function zoom(p,c){modalShow(`<div class="zoom"><b>${PLAYERS[p].name} played</b><div class="pcard ${c.s===1||c.s===2?'red':''}">${cardTxt(c)}</div></div>`)}
+function modalShow(h){let m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="box">${h}</div>`}
+function closeModal(){let m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
+function renderGame(){if(!G)return;let bg=G.room.name==='Main Game Room'?'main-game-room-portrait':G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
+game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('home')">Leave</button></div></div><div class="felt"></div>
+${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img src="${A}${x.img}.jpg"><div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
+<div class="trick">${G.trick.map(t=>`<div class="pcard ${t.card.s===1||t.card.s===2?'red':''}" title="${PLAYERS[t.p].name}">${cardTxt(t.card)}</div>`).join('')}</div>
+<div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
+<div class="hand">${G.hands[0].map((c,i)=>`<button class="hcard ${c.s===1||c.s===2?'red':''}" ${G.turn!==0?'disabled':''} onclick="humanPlay(${i})">${cardTxt(c)}</button>`).join('')}</div></div>`}
+</script></body></html>
