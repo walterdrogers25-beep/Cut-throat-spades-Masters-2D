@@ -224,6 +224,23 @@ h2{font-size:32px}
 #room .roomsong iframe{height:230px!important}
 .tablewrap{background-position:center 60%!important;filter:saturate(1.08) contrast(1.04)}
 @media(max-width:520px){.brand{font-size:13px!important}.top .pill{font-size:22px!important;padding:14px 15px!important;min-height:68px!important}.tile span{font-size:40px!important}#home .bar button{font-size:21px!important}#room h2{font-size:40px!important}#room .panel p{font-size:22px!important}}
+
+/* OVERHAUL Dec12 approved: portrait high-res rooms, fitted table, big icons; rules unchanged */
+.tablewrap{background-size:cover!important;background-position:center!important;filter:none!important}
+.actualtable{display:none!important}
+.shade{background:linear-gradient(rgba(0,0,0,.45),transparent 20%,transparent 70%,rgba(0,0,0,.5))!important}
+.seat.north{top:29%!important}.seat.west,.seat.east{top:47%!important}
+.seat.west{left:0}.seat.east{right:0}
+.seat .avatar2d{width:132px;height:168px}
+.seat.north .avatar2d{width:116px;height:148px}
+.seat.south{bottom:296px;right:4px}
+.trick{top:auto!important;bottom:352px!important}
+.deckon{bottom:352px!important}
+.commentary{top:150px!important;width:210px}
+.status{font-size:19px}.status .pill{min-height:64px;font-size:20px}
+#room .roomhero{object-fit:cover;object-position:center 30%;transform:none}
+.card>img.art{filter:saturate(1.1) contrast(1.05)}
+.tile img{filter:brightness(.82) saturate(1.12)}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -263,7 +280,7 @@ const SONGALIAS={'Championship Arena':'World Championship Arena','World Tour Lou
 function songEmbed(name){let u=songFor(name);if(!u)return '';let id=u.split('/').pop();return `<div class="roomsong"><b>♪ ${name} — room song</b><iframe src="https://suno.com/embed/${id}" allow="autoplay; encrypted-media" loading="eager" title="${name} room song"></iframe></div>`}
 function hostImg(h){return A+'portrait-'+h.toLowerCase().replace(/ /g,'-')+'.jpg'}
 function tourUnlocked(){return +localStorage.getItem('ctsm_tour_unlocked')||1}
-function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];if(r.name==='Trophy Room'){show('trophy');return}let s=songFor(r.name);let lock=list==='tour'&&r.stage>tourUnlocked();room.innerHTML=`<img class="roomhero" src="${A+r.img}.jpg"><div class="panel"><div class="hostrow"><img src="${hostImg(r.host)}"><div><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p></div></div>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit, including your created player.</p>':''}${lock?'<p>🔒 Win the stage before this one to unlock it.</p>':''}<div class="bar"><button class="gold" ${lock?'disabled':''} onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" ${lock?'disabled':''} onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${songEmbed(r.name)}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
+function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];if(r.name==='Trophy Room'){show('trophy');return}let s=songFor(r.name);let lock=list==='tour'&&r.stage>tourUnlocked();room.innerHTML=`<img class="roomhero" src="${A}portrait/${r.img}.jpg"><div class="panel"><div class="hostrow"><img src="${hostImg(r.host)}"><div><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p></div></div>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit, including your created player.</p>':''}${lock?'<p>🔒 Win the stage before this one to unlock it.</p>':''}<div class="bar"><button class="gold" ${lock?'disabled':''} onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" ${lock?'disabled':''} onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${songEmbed(r.name)}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
 let songUserPaused=false,songStarted=false;
 function syncSongBtn(){songBtn.textContent=(titleAudio.paused?'▶ ':'⏸ ')+'Cutthroat at the Table'}
 function startSong(){if(songUserPaused||!musicOn.checked||!titleAudio.paused)return;let p=titleAudio.play();if(p)p.then(()=>{songStarted=true;syncSongBtn()}).catch(syncSongBtn)}
@@ -390,7 +407,7 @@ function exitToHome(){try{clearInterval(timerInt)}catch(e){}try{if(G)clearInterv
  show('home');if(musicOn.checked&&!songUserPaused)startSong();syncSongBtn()}
 window.addEventListener('popstate',()=>{if(G||!document.getElementById('game').classList.contains('hidden'))exitToHome()});
 function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
-game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>${ONYX.has(G.room.name)?'':`<img class="actualtable ${G.room.name==='Prison Day Room'?'prison':''}" src="assets/actual-onyx-table.png" alt="">`}
+game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}portrait/${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>
 ${PLAYERS.map((x,i)=>{let t=mpSeatType(i),remote=t==='remote',gid=MP.active?MP.seats[(i+MP.mySeat)%4]:null,photo=i===0?myImg():(remote&&MP.profiles&&MP.profiles[gid]),nm=i===0?'You':remote?'Player':x.name;let av=photo?`<div class="avatar2d"><div class="body"></div><img class="face" src="${photo}"></div>`:`<div class="avatar2d"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${A+x.img+'.jpg'}"></div>`;return `<div class="seat ${x.seat} ${G.turn===i?'turn':''}">${av}${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${nm}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`}).join('')}
 <img class="deckon" src="assets/ctm-card-back.jpg" alt=""><div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
