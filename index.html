@@ -104,6 +104,16 @@ html{scroll-behavior:smooth}body{overscroll-behavior:none;-webkit-tap-highlight-
 #trophy h2,#records b{animation:ctmFlash 1.6s infinite}
 button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Actual table laid in room — no floating oval */
+.felt{display:none!important}
+.tablewrap{background-position:center 12%!important}
+.actualtable{position:absolute;z-index:2;left:50%;top:25%;transform:translateX(-50%);width:124%;max-width:none;pointer-events:none;filter:drop-shadow(0 26px 28px rgba(0,0,0,.82)) saturate(1.05)}
+.actualtable.prison{filter:grayscale(.75) brightness(1.28) contrast(1.05) drop-shadow(0 26px 28px rgba(0,0,0,.82))}
+.trick{top:44%!important}
+.west,.east{top:29%!important}
+.north{top:86px!important}
+.shade{background:linear-gradient(rgba(0,0,0,.34),transparent 24%,transparent 58%,rgba(0,0,0,.48))!important}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -259,7 +269,7 @@ function zoom(p,c){modalShow(`<div class="zoom"><b>${PLAYERS[p].name} played</b>
 function modalShow(h){let m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="box">${h}</div>`}
 function closeModal(){let m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
 function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
-game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="show('home')">Leave</button></div></div><div class="felt"></div>
+game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="show('home')">Leave</button></div></div><img class="actualtable ${G.room.name==='Prison Day Room'?'prison':''}" src="assets/actual-onyx-table.png" alt="">
 ${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${i===0?myImg():A+x.img+'.jpg'}">${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
 <div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
