@@ -285,6 +285,61 @@ h2{font-size:32px}
 .seat .backs img{width:46px;height:66px;margin-left:-23px}
 .trick{top:55%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:6}
 .commentary{top:128px!important}
+
+/* Walter Dec12: ALL icons even larger — no squint, stationary */
+body{font-size:22px!important}
+button,input,select,label{font-size:24px!important}
+.top{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 10px 10px!important}
+.top .brand{flex:1 1 100%!important;text-align:center;font-size:20px!important;letter-spacing:1.5px!important;line-height:1.1}
+.top>div:last-child{display:flex!important;flex:1 1 100%!important;gap:8px!important}
+.top .pill{flex:1 1 0!important;min-height:84px!important;padding:14px 6px!important;font-size:28px!important;font-weight:bold!important;border-width:3px!important;white-space:nowrap!important;display:flex;align-items:center;justify-content:center}
+.hero{flex-basis:17dvh!important}.tagline{flex-basis:34px!important;font-size:19px!important;letter-spacing:2px!important}
+.tile span{font-size:54px!important;bottom:26px!important;letter-spacing:1px}
+#home .bar button{min-height:98px!important;font-size:30px!important;padding:14px 6px!important;font-weight:bold!important}
+#home .panel{font-size:24px!important;line-height:1.35!important;padding-bottom:12px!important}
+#club h2,#tour h2,h2{font-size:40px!important;line-height:1.15}
+#club .bar .ghost,#tour .bar .ghost,.gold,.ghost{min-height:80px!important;font-size:28px!important;font-weight:bold!important;padding:16px 20px!important}
+#club .card .loc,#tour .card .loc,.card .loc{font-size:48px!important}
+#club .card .sub,#tour .card .sub,.card .sub{font-size:22px!important}
+#club .card .hostline,#tour .card .hostline,.card .hostline{font-size:24px!important}
+#club .card .hostline img,#tour .card .hostline img{width:76px!important;height:76px!important}
+#club .card .entry,#tour .card .entry{font-size:26px!important}
+#club .card .badge,#tour .card .badge,#club .card .stagechip,#tour .card .stagechip{font-size:23px!important;padding:14px 20px!important}
+#room h2{font-size:54px!important}#room .panel p{font-size:28px!important}
+#room .hostrow img{width:128px!important;height:128px!important}
+#room .bar button{min-height:98px!important;font-size:32px!important}
+#room .roomsong b{font-size:28px!important}
+.status{font-size:22px!important}.status .pill{min-height:76px!important;font-size:25px!important;padding:14px 16px!important}
+.seat .nm{font-size:21px!important;line-height:1.25!important;padding:8px 4px!important}
+.commentary{font-size:21px!important;line-height:1.3!important}.commentary img{width:74px!important;height:92px!important}
+.handlabel{font-size:21px!important;padding:10px 16px!important}
+.bidsheet{max-height:150px!important;padding:12px!important}
+.bidsheet h2{font-size:31px!important}.bidsheet p{font-size:20px!important}
+.bidrow button{min-width:76px!important;min-height:78px!important;font-size:31px!important}
+.trick .small,.small{font-size:20px!important}
+#chat h2,#settings h2,#shop h2,#trophy h2{font-size:44px!important}
+#chat p,#settings p,#settings label,#shop p,#trophy p,#records{font-size:27px!important;line-height:1.4!important}
+#chat input,#settings input[type=file]{min-height:78px!important;font-size:27px!important;padding:16px!important}
+#settings input[type=checkbox]{width:40px!important;height:40px!important;vertical-align:middle}
+#settings input[type=range]{height:56px!important}
+#chat .gold,#chat .ghost,#settings .gold,#settings .ghost,#shop button,#trophy button{min-height:86px!important;font-size:29px!important}
+.chatlog{font-size:25px!important;line-height:1.45!important}
+.shop button{font-size:26px!important;line-height:1.35!important}
+.box{font-size:26px!important;line-height:1.4!important}.box h2,.box h3{font-size:38px!important}
+.box button{min-height:82px!important;font-size:28px!important}
+.zoom b{font-size:36px!important}
+#ctmSplash h1{font-size:56px!important}#ctmSplash p{font-size:27px!important}
+#ctmSplash button{min-height:92px!important;font-size:30px!important;padding:18px 30px!important}
+#ctmRafael{font-size:22px!important;padding:14px 16px!important}
+#ctmHigh{font-size:22px!important;padding:13px 18px!important}
+@media(max-width:520px){
+ .top .pill{font-size:26px!important;min-height:80px!important}
+ .tile span{font-size:48px!important}
+ #home .bar button{font-size:27px!important;min-height:92px!important}
+ #club .card .loc,#tour .card .loc{font-size:44px!important}
+ #room h2{font-size:48px!important}
+ .status .pill{font-size:23px!important;min-height:72px!important}
+}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
