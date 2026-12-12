@@ -80,7 +80,33 @@ main,section{flex:1 1 auto;min-height:0}
 .bidrow button{flex:0 0 auto;min-width:56px;min-height:52px;padding:10px 12px;font-size:20px}
 .status{font-size:15px}.status>div:last-child{max-width:58%;text-align:right}
 .status .pill{margin:2px}
+
+/* Big-card-app polish */
+html{scroll-behavior:smooth}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.tile,.roomcard,.pill,.gold,.ghost{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.tile:active,.roomcard:active,.gold:active,.pill:active{transform:scale(.97)}
+.tile{box-shadow:0 18px 40px #0009,inset 0 0 0 1px #c9a22766}.tile span{text-shadow:0 3px 12px #000,0 0 22px #c9a227}
+.hero img{filter:drop-shadow(0 18px 35px #000)}
+@keyframes ctmPulse{0%,100%{box-shadow:0 0 0 #c9a22700}50%{box-shadow:0 0 34px #c9a227aa}}
+@keyframes ctmRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes ctmFlash{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes ctmZoomIn{0%{transform:scale(.55) rotate(-4deg);opacity:0}55%{transform:scale(1.06) rotate(1deg);opacity:1}100%{transform:scale(1)}}
+#ctmSplash{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:radial-gradient(circle at 50% 35%,#3b2a05cc,#07031af2 65%);text-align:center;padding:24px}
+#ctmSplash.on{display:grid;animation:ctmRise .35s ease}
+#ctmSplash h1{font-size:42px;letter-spacing:2px;color:#f7d774;text-shadow:0 4px 24px #000;margin:8px}
+#ctmSplash p{font-size:19px;color:#fff3d6}
+#ctmRafael{position:fixed;left:10px;top:64px;z-index:60;max-width:72vw;background:linear-gradient(135deg,#160b2ee8,#3a2603e8);border:1px solid #c9a227;border-radius:16px;padding:10px 12px;font-size:16px;box-shadow:0 14px 34px #000a;display:none}
+#ctmRafael.on{display:block;animation:ctmRise .3s ease}
+#ctmRafael b{color:#f7d774}
+#ctmHigh{position:fixed;right:10px;top:64px;z-index:59;background:#160b2ee0;border:1px solid #c9a227;border-radius:999px;padding:9px 13px;font-weight:700;color:#f7d774;display:none;animation:ctmPulse 2.2s infinite}
+#ctmHigh.on{display:block}
+.zoomcard,.closeup{animation:ctmZoomIn .45s cubic-bezier(.2,1.4,.3,1)}
+#trophy h2,#records b{animation:ctmFlash 1.6s infinite}
+button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
+<div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
+<div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
 <header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">Chat</button> <button class="pill" onclick="show('settings')">Settings</button> <span class="pill" id="tokens"></span></div></header>
 <main id="home">
 <section class="hero"><img src="assets/title-logo-uncropped.jpg" alt="Cut Throat Spades Masters"><div class="tagline">THE ULTIMATE SPADES EXPERIENCE</div></section>
@@ -238,4 +264,24 @@ ${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='P
 <div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
 <div class="handlabel">${G.phase==='bid'?'YOUR CARDS — swipe ← →':G.phase==='deal'?'Dealing…':'YOUR HAND — swipe ← →'}</div><div class="hand" id="handStrip">${G.hands[0].map((c,i)=>`<button class="hcard ${c.s===1||c.s===2?'red':''} ${G.phase==='play'&&G.turn===0&&legal(0).includes(c)?'playable':''}" ${G.phase!=='play'||G.turn!==0?'disabled':''} onpointerdown="tapX=event.clientX" onclick="humanPlay(event,${i})">${cardTxt(c)}<small>${['CLUBS','DIAMONDS','HEARTS','SPADES'][c.s]}</small></button>`).join('')}</div></div>`;let hs=document.getElementById('handStrip');if(hs&&G.handScroll)hs.scrollLeft=G.handScroll;if(hs)hs.onscroll=()=>{G.handScroll=hs.scrollLeft};let lb=document.getElementById('liveBox');if(lb&&!lb.srcObject&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(st=>{lb.srcObject=st}).catch(()=>{})}
-</script></body></html>
+</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ window.ctmEnter=function(){localStorage.ctsmSeen=1;$('ctmSplash').classList.remove('on');try{startSong()}catch(e){}ctmSay('Welcome to the Masters table. Set the high man.');};
+ if(!localStorage.ctsmSeen)$('ctmSplash').classList.add('on');
+ let AC;window.ctmCue=function(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||660;o.type='triangle';g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.18);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}};
+ let sayT;window.ctmSay=function(t){let r=$('ctmRafael');r.innerHTML='<b>Rafael Torres:</b> '+t;r.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>r.classList.remove('on'),4200)};
+ const lines=['The high man is marked. Everybody at this table knows it.','Cutthroat pressure — one mistake and the room smells blood.','That is how Masters play: set the high man, drive him to zero.','Spades are power here. Spend them like money.'];
+ let li=0;
+ const wrap=(name,fn)=>{let old=window[name];if(typeof old==='function')window[name]=function(){let r=old.apply(this,arguments);try{fn.apply(this,arguments)}catch(e){}return r}};
+ wrap('zoom',function(){ctmCue(880);ctmSay(lines[li++%lines.length])});
+ wrap('openRoom',function(room){ctmCue(520);if(room&&room.name)ctmSay('Welcome to '+room.name+'. Its song, its stage, its pressure.')});
+ wrap('startGame',function(){ctmCue(740);$('ctmHigh').textContent='🎯 SET THE HIGH MAN';$('ctmHigh').classList.add('on');ctmSay('Four seats. One high man. Set him.')});
+ wrap('scoreHand',function(){ctmCue(440);ctmSay('Books counted. The high man feels every point.')});
+ wrap('renig',function(){ctmCue(220);ctmSay('Renig called! The table goes silent.')});
+ wrap('serviceWalk',function(){ctmCue(990);ctmSay('Service at the table — Masters style.')});
+ document.addEventListener('click',e=>{if(e.target.closest('button'))ctmCue(600)},{passive:true});
+})();
+</script>
+</body></html>
