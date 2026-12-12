@@ -53,6 +53,33 @@ main,section{flex:1 1 auto;min-height:0}
 .hcard.red,.pcard.red{color:#ff6b7a;text-shadow:0 2px 0 #5c0010,0 0 14px rgba(255,80,100,.7)}
 .zoom .pcard::before{font-size:26px}.zoom .pcard::after{font-size:22px}
 .roomsong{margin:10px 0}.roomsong iframe{width:100%;height:150px;border:2px solid #c9a227;border-radius:14px;background:#000}
+
+/* Dec12 Walter table fix */
+.pill,.gold,.ghost{min-height:48px;min-width:48px;font-size:16px;padding:12px 14px}
+.top .pill{min-height:48px}
+.tablewrap{background-size:cover;background-position:center 28%;background-repeat:no-repeat}
+.shade{background:linear-gradient(rgba(0,0,0,.42),transparent 22%,transparent 62%,rgba(0,0,0,.55))}
+.felt{left:6%;right:6%;top:25%;height:35%;border-radius:48% 48% 46% 46%/42% 42% 38% 38%;background:radial-gradient(ellipse at 50% 38%,rgba(72,78,88,.88),rgba(18,20,26,.94) 58%,rgba(5,5,8,.97));border:5px solid #d4af37;box-shadow:inset 0 0 0 3px #111,inset 0 0 0 6px rgba(212,175,55,.55),inset 0 24px 45px rgba(255,255,255,.08),0 22px 45px rgba(0,0,0,.75)}
+.seat{z-index:5}.seat img{width:128px;height:168px;border-radius:20px;border:3px solid #ffd76a;box-shadow:0 12px 28px #000}
+.north{top:92px;left:50%;transform:translateX(-50%);width:150px}.north img{width:112px;height:142px}
+.west{top:31%;left:0;width:142px}.east{top:31%;right:0;width:142px}
+.south{bottom:306px;right:8px;left:auto;width:104px}.south img{width:76px;height:96px}
+.seat .nm{font-size:15px;padding:5px 3px}
+.backs img{width:26px;height:37px}
+.trick{top:42%;gap:10px;z-index:6}.pcard{width:92px;height:132px;font-size:42px;border-radius:12px;flex-direction:column}
+.trick .small{font-size:16px;padding:3px 8px}
+.commentary{left:8px;right:auto;top:118px;bottom:auto;width:196px;max-width:46%;z-index:8;padding:7px}
+.commentary img{width:58px;height:72px;border-radius:12px}
+.hand{height:300px;padding:12px;gap:10px}
+.hcard{flex:0 0 190px;width:190px;height:270px;font-size:72px;border-radius:20px}
+.hcard small{font-size:26px}
+.handlabel{bottom:304px;font-size:15px;padding:7px 12px;z-index:9}
+.bidsheet{left:6px;right:6px;bottom:302px;max-height:104px;padding:8px 10px;border-radius:16px;overflow:hidden}
+.bidsheet h2{font-size:19px;margin:0}.bidsheet p{font-size:13px;margin:2px 0 6px}
+.bidrow{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bidrow button{flex:0 0 auto;min-width:56px;min-height:52px;padding:10px 12px;font-size:20px}
+.status{font-size:15px}.status>div:last-child{max-width:58%;text-align:right}
+.status .pill{margin:2px}
 </style></head><body>
 <header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">Chat</button> <button class="pill" onclick="show('settings')">Settings</button> <span class="pill" id="tokens"></span></div></header>
 <main id="home">
@@ -161,7 +188,7 @@ if(G.mode==='team'){let team=p%2,second=G.bidOrder.filter(x=>x%2===team)[1]===p;
  G.bidIdx++;if(MP.active&&MP.host)mpSend('action',{kind:'bid',from:myId,seat:(p+MP.mySeat)%4,bid:G.bids[p],teamBid:G.mode==='team'?G.teamBids[p%2]:null});renderGame();setTimeout(nextBid,450);return}
 if(mpSeatType(p)==='remote'){renderGame();return} if(p===0){renderGame();bidPrompt(false,3);return}
 G.bids[p]=aiBid(p);G.bidIdx++;if(MP.active&&MP.host)mpSend('action',{kind:'bid',from:myId,seat:(p+MP.mySeat)%4,bid:G.bids[p]});renderGame();setTimeout(nextBid,450)}
-function bidPrompt(team,min){G.phase='bid';renderGame();let second=G.mode==='team';let m=document.getElementById('modal');m.className='bidsheet';m.innerHTML=`<h2>${G.mode==='team'?(G.bidOrder.filter(x=>x%2===0)[1]===0?'Combined Team Bid — state the TOTAL':'Your Bid (Darius states the total)'):'Your Bid'} — <span id="bt">15</span>s</h2><p>Your cards are below — swipe side to side to see all 13.${G.mode==='team'&&G.bids[2]?' Darius bid '+G.bids[2]+'.':''} Minimum ${min}. No nil.${G.mode==='solo'?' Made 7+ pays bid ×20.':' Combined 10+ doubles.'}</p><div class="bidrow">${Array.from({length:14-min},(_,i)=>i+min).map(n=>`<button class="gold" onclick="setBid(${n})">${n}</button>`).join('')}</div>`;startTimer('bt',()=>setBid(min))}
+function bidPrompt(team,min){G.phase='bid';renderGame();let second=G.mode==='team';let m=document.getElementById('modal');m.className='bidsheet';m.innerHTML=`<h2>${G.mode==='team'?(G.bidOrder.filter(x=>x%2===0)[1]===0?'Combined Team Bid — state the TOTAL':'Your Bid (Darius states the total)'):'Your Bid'} — <span id="bt">15</span>s</h2><p>Cards below — swipe to see all 13.${G.mode==='team'&&G.bids[2]?' Darius bid '+G.bids[2]+'.':''} Minimum ${min}. No nil.${G.mode==='solo'?' Made 7+ pays bid ×20.':' Combined 10+ doubles.'}</p><div class="bidrow">${Array.from({length:14-min},(_,i)=>i+min).map(n=>`<button class="gold" onclick="setBid(${n})">${n}</button>`).join('')}</div>`;startTimer('bt',()=>setBid(min))}
 function setBid(n){clearInterval(timerInt);closeModal();if(G.mode==='team'){let second=G.bidOrder.filter(x=>x%2===0)[1]===0;if(second){G.teamBids[0]=n;G.bids[0]=n-(G.bids[2]||0)}else G.bids[0]=n}else G.bids[0]=n;G.bidIdx++;nextBid()}
 function legal(p){let h=G.hands[p];if(!G.trick.length)return h;let led=G.trick[0].card.s,f=h.filter(c=>c.s===led);return f.length?f:h} // MUST follow suit if held; spade cut only when void in led suit
 function aiCard(p){let L=legal(p);
@@ -205,7 +232,7 @@ function cardTxt(c){return ['2','3','4','5','6','7','8','9','10','J','Q','K','A'
 function zoom(p,c){modalShow(`<div class="zoom"><b>${PLAYERS[p].name} played</b><div class="pcard ${c.s===1||c.s===2?'red':''}">${cardTxt(c)}<small>${['CLUBS','DIAMONDS','HEARTS','SPADES'][c.s]}</small></div></div>`)}
 function modalShow(h){let m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="box">${h}</div>`}
 function closeModal(){let m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
-function renderGame(){if(!G)return;let bg=G.room.name==='Main Game Room'?'main-game-room-portrait':G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
+function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
 game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="show('home')">Leave</button></div></div><div class="felt"></div>
 ${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${i===0?myImg():A+x.img+'.jpg'}">${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
 <div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
