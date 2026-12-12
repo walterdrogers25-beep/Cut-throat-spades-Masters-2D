@@ -435,6 +435,80 @@ button,input,select,label{font-size:24px!important}
 .status>div:first-child b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat.south{display:flex;flex-direction:column-reverse}
 .seat.south .nm{margin-bottom:4px}
+
+/* ===== Walter Dec12 Paris fix: whole room fills screen, LARGE table/cards/icons, no void ===== */
+.top .pill{font-size:25px!important;min-height:74px!important;padding:12px 14px!important}
+#roomSong button{font-size:24px!important;min-height:64px!important}
+#roomSong b{font-size:22px!important}
+#game .tablewrap{height:calc(100dvh - 178px)!important;min-height:600px!important;background-size:cover!important;background-position:center 30%!important;background-repeat:no-repeat!important;background-color:#0a0618!important}
+#game .shade{background:linear-gradient(rgba(0,0,0,.18),transparent 34%,rgba(0,0,0,.22) 62%,rgba(0,0,0,.78) 100%)!important;z-index:1}
+#game .gametable{bottom:290px!important;width:124%!important;max-width:760px!important;height:302px!important;z-index:2}
+#game .gametable .top{height:242px!important;border-width:10px!important}
+#game .gametable .base{height:76px!important;left:35%!important;right:35%!important}
+#game .gametable .brand{bottom:30px!important;width:92%!important;font-size:clamp(34px,9.2vw,46px)!important;line-height:1.04!important;letter-spacing:1px!important}
+#game .gametable .brand small{font-size:.86em!important;letter-spacing:3px!important}
+#game .status .pill{font-size:24px!important;min-height:68px!important;padding:10px 14px!important}
+#game .status>div:first-child{font-size:19px!important}
+#game .commentary{top:118px!important;left:6px!important;width:152px!important}
+#game .commentary .small{font-size:18px!important}
+#game .seat.north{top:86px!important;width:158px!important}
+#game .seat.north .avatar2d{width:118px!important;height:148px!important}
+#game .seat.west,#game .seat.east{top:224px!important;width:164px!important}
+#game .seat.west .avatar2d,#game .seat.east .avatar2d{width:128px!important;height:160px!important}
+#game .seat.south{bottom:294px!important;width:126px!important}
+#game .seat.south .avatar2d{width:94px!important;height:118px!important}
+#game .seat .nm{font-size:19px!important;line-height:1.25!important}
+#game .seat .backs{height:58px!important;margin-top:-40px!important}
+#game .seat .backs img{width:42px!important;height:60px!important;margin-left:-21px!important}
+#game .trick{bottom:468px!important;gap:10px!important}
+#game .trick .pcard{width:80px!important;height:112px!important;font-size:38px!important}
+#game .hand{height:294px!important;padding:12px!important;gap:12px!important}
+#game .hcard{flex:0 0 208px!important;width:208px!important;height:278px!important;font-size:80px!important;border-radius:24px!important;overflow:hidden!important}
+#game .hcard small{font-size:23px!important;letter-spacing:0!important;white-space:nowrap!important}
+#game .handlabel{bottom:300px!important;font-size:20px!important;padding:10px 16px!important}
+.bidsheet{bottom:300px!important;max-height:150px!important;padding:12px!important}
+.bidsheet h2{font-size:32px!important}.bidsheet p{font-size:20px!important}
+.bidrow button{min-width:80px!important;min-height:82px!important;font-size:33px!important}
+@media(max-height:760px){
+ #game .tablewrap{min-height:540px!important}
+ #game .gametable{bottom:262px!important;height:268px!important}
+ #game .gametable .top{height:214px!important}
+ #game .hand{height:266px!important}
+ #game .hcard{flex-basis:188px!important;width:188px!important;height:250px!important;font-size:72px!important}
+ #game .seat.south{bottom:266px!important}
+ #game .trick{bottom:424px!important}
+ .bidsheet{bottom:272px!important}
+ #game .handlabel{bottom:272px!important}
+ #game .seat.west,#game .seat.east{top:198px!important}
+}
+
+/* Paris audit adjustment: brand clear between seats, room visible above table */
+#game .gametable{bottom:284px!important;width:118%!important;height:238px!important}
+#game .gametable .top{height:192px!important}
+#game .gametable .base{height:58px!important}
+#game .gametable .brand{bottom:20px!important;width:76%!important;font-size:clamp(31px,8.4vw,40px)!important}
+#game .seat.north{top:78px!important}
+#game .seat.north .avatar2d{width:110px!important;height:138px!important}
+#game .seat.west,#game .seat.east{top:182px!important;width:156px!important}
+#game .seat.west .avatar2d,#game .seat.east .avatar2d{width:122px!important;height:152px!important}
+#game .seat.south{bottom:288px!important}
+#game .trick{bottom:428px!important}
+#game .hand{height:282px!important}
+#game .hcard{flex-basis:198px!important;width:198px!important;height:266px!important;font-size:76px!important}
+#game .handlabel{bottom:288px!important}
+.bidsheet{bottom:288px!important}
+@media(max-height:760px){
+ #game .gametable{bottom:258px!important;height:218px!important}
+ #game .gametable .top{height:174px!important}
+ #game .hand{height:256px!important}
+ #game .hcard{flex-basis:182px!important;width:182px!important;height:242px!important}
+ #game .seat.south{bottom:262px!important}
+ #game .trick{bottom:392px!important}
+ .bidsheet{bottom:262px!important}
+ #game .handlabel{bottom:262px!important}
+ #game .seat.west,#game .seat.east{top:164px!important}
+}
+#game .gametable .brand{bottom:8px!important;width:72%!important;font-size:clamp(29px,7.8vw,37px)!important}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
