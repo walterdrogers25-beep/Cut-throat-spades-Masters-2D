@@ -42,7 +42,7 @@ function buy(n,p){if(tokens<p)return alert('Not enough tokens');tokens-=p;saveTo
 function sendChat(){let v=chatin.value.trim();if(!v)return;chatlog.innerHTML+=`<p><b>You:</b> ${v.replace(/</g,'&lt;')}</p><p><b>Rafael:</b> Cutthroat game — we not for the weak.</p>`;chatin.value=''}
 function records(){let w=localStorage.getItem('ctsm_wins')||0;document.getElementById('records').innerHTML=`<p>Your wins: <b>${w}</b></p><p>Wall of Shame: egged players appear here.</p>`}
 // GAME
-const PLAYERS=[{name:'You',seat:'south',img:'portrait-darius-cole'},{name:'Kenji Tanaka',seat:'west',img:'kenji-tanaka-seated-west'},{name:'Darius Cole',seat:'north',img:'darius-cole-seated-north'},{name:'Diego Fuentes',seat:'east',img:'diego-fuentes-seated-east'}];
+const PLAYERS=[{name:'You',seat:'south',img:'title-logo'},{name:'Kenji Tanaka',seat:'west',img:'kenji-tanaka-seated-west'},{name:'Darius Cole',seat:'north',img:'darius-cole-seated-north'},{name:'Diego Fuentes',seat:'east',img:'diego-fuentes-seated-east'}];
 let G=null,timerInt=null;
 function startGame(mode,room){if(tokens<room.entry)return alert('Not enough tokens for this stage');tokens-=room.entry;saveTokens();G={mode,room,scores:mode==='team'?[0,0]:[0,0,0,0],handNo:0,dealer:3,fails:[0,0]};show('game');newHand()}
 function deck(){let d=[];for(let s=0;s<4;s++)for(let v=2;v<=14;v++)d.push({s,v});for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
