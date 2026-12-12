@@ -140,7 +140,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 
 /* Onyx table fixed in supplied art — no composited overlay */
 .tablewrap.onyx{background-position:center 58%!important}
-.tablewrap.onyx .trick{top:46%!important}
+.tablewrap.onyx .trick{top:50%!important}
+.tablewrap.onyx .west{top:36%!important;left:1%}
+.tablewrap.onyx .east{top:36%!important;right:1%}
+.tablewrap.onyx .north{top:15%!important}
+.deckon{position:absolute;z-index:3;left:50%;top:57%;transform:translate(-140%,-50%) rotate(-8deg);width:54px;height:76px;object-fit:cover;border-radius:7px;border:2px solid #c9a227;box-shadow:0 8px 18px #000;pointer-events:none}
 
 /* Bigger rooms — Walter Dec12: single-column full-width tall cards, scroll up/down */
 #club .grid,#tour .grid{grid-template-columns:1fr;gap:18px;padding:4px 14px 36px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -321,7 +325,7 @@ window.addEventListener('popstate',()=>{if(G||!document.getElementById('game').c
 function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
 game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>${ONYX.has(G.room.name)?'':`<img class="actualtable ${G.room.name==='Prison Day Room'?'prison':''}" src="assets/actual-onyx-table.png" alt="">`}
 ${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${i===0?myImg():A+x.img+'.jpg'}">${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
-<div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
+<img class="deckon" src="assets/ctm-card-back.jpg" alt=""><div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
 <div class="handlabel">${G.phase==='bid'?'YOUR CARDS — swipe ← →':G.phase==='deal'?'Dealing…':'YOUR HAND — swipe ← →'}</div><div class="hand" id="handStrip">${G.hands[0].map((c,i)=>`<button class="hcard ${c.s===1||c.s===2?'red':''} ${G.phase==='play'&&G.turn===0&&legal(0).includes(c)?'playable':''}" ${G.phase!=='play'||G.turn!==0?'disabled':''} onpointerdown="tapX=event.clientX" onclick="humanPlay(event,${i})">${cardTxt(c)}<small>${['CLUBS','DIAMONDS','HEARTS','SPADES'][c.s]}</small></button>`).join('')}</div></div>`;let hs=document.getElementById('handStrip');if(hs&&G.handScroll)hs.scrollLeft=G.handScroll;if(hs)hs.onscroll=()=>{G.handScroll=hs.scrollLeft};let lb=document.getElementById('liveBox');if(lb&&!lb.srcObject&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(st=>{lb.srcObject=st}).catch(()=>{})}
 </script>
