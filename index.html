@@ -173,6 +173,36 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 .seat .nm{position:relative;z-index:2;margin-top:-8px}
 .seat.turn .avatar2d{filter:drop-shadow(0 0 18px #ffd76a)}
 .tablewrap.onyx .seat.north{top:16%!important}.tablewrap.onyx .seat.west,.tablewrap.onyx .seat.east{top:37%!important}
+
+/* Table low foreground + LARGE icons — Walter Dec12: table in ceiling / squint */
+.tablewrap{background-position:center 8%!important}
+.actualtable{top:auto!important;bottom:288px;left:50%;width:122%;transform:translateX(-50%);z-index:2}
+.trick{top:auto!important;bottom:392px}
+.deckon{top:auto!important;bottom:392px}
+.seat.north{top:17%!important}
+.seat.west,.seat.east{top:40%!important}
+.tablewrap.onyx{background-position:center 62%!important}
+.tablewrap.onyx .trick{top:auto!important;bottom:392px}
+.tablewrap.onyx .seat.north{top:20%!important}
+.tablewrap.onyx .seat.west,.tablewrap.onyx .seat.east{top:42%!important}
+.brand{font-size:15px}
+.top{padding:10px}
+.top .pill{min-height:62px;padding:14px 18px;font-size:20px;font-weight:bold}
+.tile span{font-size:36px;letter-spacing:1px;bottom:18px}
+#home .bar button{min-height:68px;font-size:20px;font-weight:bold;padding:14px 6px}
+#home .panel{font-size:18px;line-height:1.45;font-weight:bold}
+.tagline{flex-basis:34px;font-size:16px}
+.status{font-size:18px}
+.status .pill{min-height:60px;font-size:19px;font-weight:bold;padding:13px 16px;margin:3px}
+.seat .nm{font-size:18px;font-weight:bold;padding:7px 5px}
+.handlabel{font-size:18px;font-weight:bold;padding:9px 16px}
+#ctmRafael{font-size:19px;padding:13px 16px}
+.commentary{font-size:18px}
+.bidsheet h2{font-size:24px}.bidsheet p{font-size:17px}
+.bidrow button{min-width:64px;min-height:62px;font-size:24px;font-weight:bold}
+.gold,.ghost{min-height:62px;font-size:20px;font-weight:bold;padding:14px 18px}
+h2{font-size:32px}
+@media(max-width:520px){.brand{font-size:12px}.top .pill{font-size:18px;padding:12px 13px}.tile span{font-size:31px}#home .bar button{font-size:17px}}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -201,7 +231,7 @@ const A='assets/';
 const CLUB=[['Grand Lobby','room-grand-lobby-fountain','Zora Bennett'],['Main Game Room','club-main-game-room','Andre Baptiste'],['Private Game Rooms','club-private-game-rooms','Priya Nair'],['Hall of Masters','club-hall-of-masters','Claire Dubois'],['Trophy Room','club-trophy-room','Zora Bennett'],['Championship Arena','club-championship-arena','Andre Baptiste'],['Luxury Lounge','club-luxury-lounge','Lena Vasquez'],['VIP Bar & Lounge','club-vip-bar-lounge','Priya Nair'],['Champagne Bar','club-champagne-bar','Claire Dubois'],['Cigar Lounge','club-cigar-lounge','Andre Baptiste'],['Massage & Spa','club-massage-spa','Lena Vasquez'],['Personal Master Suite','club-personal-master-suite','Zora Bennett'],['Butler Service','club-butler-service','Andre Baptiste'],['Private Dining','club-private-dining','Priya Nair'],['Replay Theatre','club-replay-theatre','Claire Dubois'],['World Tour Gallery','club-world-tour-gallery','Lena Vasquez'],['Sky Terrace','club-sky-terrace','Zora Bennett'],['Master Alliance Gallery','club-master-alliance-gallery','Andre Baptiste'],['Rivalry Display','club-rivalry-display','Priya Nair'],['World Championship Hall','club-world-championship-hall','Claire Dubois'],['Masters Entrance','club-masters-entrance','Lena Vasquez'],['World Tour Lounge','club-world-tour-lounge','Zora Bennett'],['Prison Day Room','prison-day-room','Lena Vasquez'],['Headquarters Exterior','club-headquarters-exterior','Andre Baptiste']];
 const TOUR=[['Paris','tour-01-paris-salon'],['London','tour-02-london-crown-room'],['Rome','tour-03-rome-imperial-table'],['Cairo','tour-04-cairo-royal-chamber'],['Tokyo','tour-05-tokyo-neon-lounge'],['New York','tour-06-new-york-grand-suite'],['Las Vegas','tour-07-las-vegas-high-stakes'],['Venice','tour-08-venice-masked-salon'],['Dubai','tour-09-dubai-gold-room'],['Rio','tour-10-rio-carnival-club'],['Sydney','tour-11-sydney-harbor-table'],['Moscow','tour-12-moscow-winter-palace'],['Mumbai','tour-13-mumbai-maharaja-room'],['Hong Kong','tour-14-hong-kong-dragon-hall'],['Athens','tour-15-athens-olympian-lounge'],['Switzerland','tour-16-swiss-alpine-retreat'],['Caribbean','tour-17-caribbean-private-island'],['New Orleans','tour-18-new-orleans-jazz-parlor'],['Marrakech','tour-19-marrakech-lantern-room'],['Singapore','tour-20-singapore-skyline-club'],['Antarctica','tour-21-antarctic-expedition'],['Lunar Outpost','tour-22-lunar-outpost'],['ISS','tour-23-iss-station']];
 const ROOMS=CLUB.map((r,i)=>({name:r[0],img:r[1],host:r[2],entry:i*25,stage:i+1}));
-const ONYX=new Set(['Caribbean','Sydney','Dubai','Mumbai','Moscow','Grand Lobby','Main Game Room','Private Game Rooms']);const STAFF=['Zora Bennett','Priya Nair','Claire Dubois','Lena Vasquez','Andre Baptiste'];const TOURROOMS=TOUR.map((r,i)=>({name:r[0],img:r[1],host:STAFF[i%5],entry:100+i*50,stage:i+1}));
+const ONYX=new Set(['Caribbean','Sydney','Dubai','Mumbai','Moscow','Grand Lobby']);const STAFF=['Zora Bennett','Priya Nair','Claire Dubois','Lena Vasquez','Andre Baptiste'];const TOURROOMS=TOUR.map((r,i)=>({name:r[0],img:r[1],host:STAFF[i%5],entry:100+i*50,stage:i+1}));
 let songs=[];fetch(A+'songs.json').then(r=>r.json()).then(x=>songs=x).catch(()=>{});
 let tokens=+localStorage.getItem('ctsm_tokens')||3125;
 function saveTokens(){localStorage.setItem('ctsm_tokens',tokens);document.getElementById('tokens').textContent=tokens+' tokens'}saveTokens();
