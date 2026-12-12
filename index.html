@@ -137,6 +137,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 .card .hostline img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ffd76a;flex:0 0 auto}
 .card .entry{margin-left:auto;font-weight:bold;color:#ffd76a;white-space:nowrap}
 @media(max-width:520px){.card{min-height:228px}.card>img.art{height:228px}.card .loc{font-size:23px}}
+
+/* Bigger rooms — Walter Dec12: single-column full-width tall cards, scroll up/down */
+#club .grid,#tour .grid{grid-template-columns:1fr;gap:18px;padding:4px 14px 36px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#club .card,#tour .card{width:100%;min-height:430px;border-radius:24px;border-width:3px}
+#club .card>img.art,#tour .card>img.art{height:430px;object-position:center 45%}
+#club .card .loc,#tour .card .loc{font-size:40px}
+#club .card .meta,#tour .card .meta{padding:90px 18px 18px}
+#club .card .hostline,#tour .card .hostline{font-size:19px;gap:12px;margin-top:12px}
+#club .card .hostline img,#tour .card .hostline img{width:60px;height:60px;border-width:3px}
+#club .card .entry,#tour .card .entry{font-size:21px}
+#club .card .badge,#tour .card .badge{top:14px;right:14px;padding:11px 17px;font-size:18px}
+#club .card .stagechip,#tour .card .stagechip{top:14px;left:14px;padding:11px 17px;font-size:18px}
+@media(max-width:520px){#club .card,#tour .card{min-height:400px}#club .card>img.art,#tour .card>img.art{height:400px}#club .card .loc,#tour .card .loc{font-size:36px}}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
