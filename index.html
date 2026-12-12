@@ -114,10 +114,33 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 .west,.east{top:29%!important}
 .north{top:86px!important}
 .shade{background:linear-gradient(rgba(0,0,0,.34),transparent 24%,transparent 58%,rgba(0,0,0,.48))!important}
+
+/* Locations/icons clearer prettier — Walter Dec12 */
+.top{padding:8px 10px;background:linear-gradient(180deg,#160b36,#07031a);border-bottom:2px solid #c9a227;box-shadow:0 8px 24px #000}
+.brand{font-size:13px;letter-spacing:.6px}
+.top .pill{min-height:52px;padding:10px 14px;font-size:16px;font-weight:bold;border:2px solid #d4af37;background:linear-gradient(180deg,#2a165e,#160b36);box-shadow:inset 0 1px 0 #ffe58a66,0 4px 12px #000}
+#tokens{color:#201400;background:linear-gradient(#ffe58a,#c9a227)}
+#club h2,#tour h2{font-size:30px;margin:12px 0 4px;text-shadow:0 3px 14px #000}
+#club .bar,#tour .bar{padding:0 14px 10px}
+#club .bar .ghost,#tour .bar .ghost{min-height:52px;font-size:17px;font-weight:bold;padding:12px 18px;border:2px solid #d4af37}
+.grid{grid-template-columns:1fr 1fr;gap:14px;padding:2px 14px 28px}
+.card{border:2px solid #d4af37;border-radius:20px;min-height:238px;box-shadow:0 16px 34px #000,inset 0 0 0 1px #ffe58a55}
+.card>img.art{width:100%;height:238px;object-fit:cover;object-position:center 42%;display:block}
+.card .badge{position:absolute;top:10px;right:10px;z-index:3;padding:7px 11px;border-radius:999px;font-size:14px;font-weight:bold;border:2px solid #ffd76a;background:rgba(7,3,26,.88);color:#ffd76a;box-shadow:0 6px 16px #000}
+.card .badge.open{background:linear-gradient(#ffe58a,#c9a227);color:#201400}
+.card .badge.done{background:linear-gradient(#b8ffb0,#3fae4a);color:#062b0a;border-color:#d8ffd2}
+.card .stagechip{position:absolute;top:10px;left:10px;z-index:3;padding:7px 11px;border-radius:999px;font-size:14px;font-weight:bold;background:rgba(7,3,26,.88);color:#fff;border:1px solid #c9a227}
+.card .meta{padding:52px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.68) 38%,rgba(0,0,0,.96))}
+.card .loc{font-size:25px;line-height:1.05;font-weight:bold;color:#fff;text-shadow:0 3px 12px #000}
+.card .sub{margin-top:6px;font-size:15px;line-height:1.35;color:#ffe9a8}
+.card .hostline{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:#fff}
+.card .hostline img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ffd76a;flex:0 0 auto}
+.card .entry{margin-left:auto;font-weight:bold;color:#ffd76a;white-space:nowrap}
+@media(max-width:520px){.card{min-height:228px}.card>img.art{height:228px}.card .loc{font-size:23px}}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
-<header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">Chat</button> <button class="pill" onclick="show('settings')">Settings</button> <span class="pill" id="tokens"></span></div></header>
+<header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">💬 Chat</button> <button class="pill" onclick="show('settings')">⚙ Settings</button> <span class="pill" id="tokens"></span></div></header>
 <main id="home">
 <section class="hero"><img src="assets/title-logo-uncropped.jpg" alt="Cut Throat Spades Masters"><div class="tagline">THE ULTIMATE SPADES EXPERIENCE</div></section>
 <div class="tiles">
@@ -147,7 +170,7 @@ let songs=[];fetch(A+'songs.json').then(r=>r.json()).then(x=>songs=x).catch(()=>
 let tokens=+localStorage.getItem('ctsm_tokens')||3125;
 function saveTokens(){localStorage.setItem('ctsm_tokens',tokens);document.getElementById('tokens').textContent=tokens+' tokens'}saveTokens();
 function show(id){['home','club','tour','room','game','chat','settings','shop','trophy'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='trophy')records()}
-function card(r,i,list){let lock=list==='tour'&&r.stage>tourUnlocked();let done=list==='tour'&&r.stage<tourUnlocked();return `<button class="card" onclick="openRoom('${list}',${i})"><img loading="lazy" class="${lock?'locked':''}" src="${A+r.img}.jpg"><div class="meta"><b>${r.name}</b><div class="small">Stage ${r.stage} · ${r.entry} tokens · Host ${r.host}${list==='tour'?(lock?' · 🔒 Locked':done?' · ✓ Conquered':' · Open'):''}</div></div></button>`}
+function card(r,i,list){let lock=list==='tour'&&r.stage>tourUnlocked();let done=list==='tour'&&r.stage<tourUnlocked();let badge=list==='tour'?(lock?'<span class="badge">🔒 Locked</span>':done?'<span class="badge done">✓ Conquered</span>':'<span class="badge open">▶ Open</span>'):'<span class="badge open">▶ Enter</span>';return `<button class="card" onclick="openRoom('${list}',${i})"><img loading="lazy" class="art ${lock?'locked':''}" src="${A+r.img}.jpg" alt="${r.name}"><span class="stagechip">Stage ${r.stage}</span>${badge}<div class="meta"><div class="loc">${r.name}</div><div class="hostline"><img src="${hostImg(r.host)}" alt=""><span>Host<br><b>${r.host}</b></span><span class="entry">${r.entry?r.entry+' tokens':'Free'}</span></div></div></button>`}
 clubGrid.innerHTML=ROOMS.map((r,i)=>card(r,i,'club')).join('');tourGrid.innerHTML=TOURROOMS.map((r,i)=>card(r,i,'tour')).join('');
 const SONGALIAS={'Championship Arena':'World Championship Arena','World Tour Lounge':'Masters Bar'};function songFor(name){let n=SONGALIAS[name]||name;let s=songs.find(x=>x.room===n);return s?s.suno_url:''}
 function songEmbed(name){let u=songFor(name);if(!u)return '';let id=u.split('/').pop();return `<div class="roomsong"><b>♪ ${name} — room song</b><iframe src="https://suno.com/embed/${id}" allow="autoplay; encrypted-media" loading="eager" title="${name} room song"></iframe></div>`}
