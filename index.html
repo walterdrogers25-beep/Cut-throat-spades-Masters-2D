@@ -241,6 +241,35 @@ h2{font-size:32px}
 #room .roomhero{object-fit:cover;object-position:center 30%;transform:none}
 .card>img.art{filter:saturate(1.1) contrast(1.05)}
 .tile img{filter:brightness(.82) saturate(1.12)}
+
+/* FIRST-PERSON TABLE — Walter upload standard Dec12: centered table, backs to other players, no decorative cards */
+.tablewrap{background-position:center 14%!important}
+.gametable{position:absolute;z-index:2;left:50%;bottom:238px;transform:translateX(-50%);width:124%;max-width:760px;height:430px;pointer-events:none;filter:drop-shadow(0 34px 30px rgba(0,0,0,.9))}
+.gametable .base{position:absolute;left:34%;right:34%;bottom:0;height:150px;background:linear-gradient(90deg,#050505,var(--t2) 30%,#000 55%,var(--t2) 80%,#050505);border-left:4px solid var(--rim);border-right:4px solid var(--rim);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.gametable .top{position:absolute;left:0;right:0;top:0;height:330px;border-radius:50%;background:
+ repeating-linear-gradient(var(--ang),transparent 0 46px,rgba(255,215,106,.10) 47px 48px,transparent 49px 96px),
+ radial-gradient(ellipse at 50% 34%,var(--t1),#0a0a0d 52%,#000 82%);
+ border:10px solid var(--rim);box-shadow:inset 0 0 0 5px #000,inset 0 0 0 9px rgba(255,215,106,.75),inset 0 34px 60px rgba(255,255,255,.14),inset 0 -40px 70px rgba(0,0,0,.9),0 18px 0 #171006,0 26px 34px rgba(0,0,0,.85)}
+.gametable .top:before{content:'';position:absolute;inset:9% 7%;border-radius:50%;border:3px solid rgba(255,215,106,.8);box-shadow:inset 0 0 0 2px #000}
+.gametable .brand{position:absolute;left:50%;bottom:34px;transform:translateX(-50%) perspective(300px) rotateX(38deg);width:82%;text-align:center;color:#ffd76a;font-weight:bold;letter-spacing:3px;font-size:clamp(15px,4.4vw,25px);text-shadow:0 2px 0 #6b4d00,0 4px 10px #000;white-space:nowrap}
+.gametable .brand small{display:block;font-size:.62em;letter-spacing:6px;margin-top:2px}
+.gametable.oct .top{border-radius:46% 46% 50% 50%/38% 38% 55% 55%}
+.gametable.oval .top{border-radius:50%/42%}
+.deckon{display:none!important}
+.seat.north{top:23%!important;left:50%!important;transform:translateX(-50%);width:34%}
+.seat.west{top:41%!important;left:-2%!important;width:32%}
+.seat.east{top:41%!important;right:-2%!important;width:32%}
+.seat.south{bottom:286px!important;right:2px!important;width:104px}
+.seat.south .avatar2d{width:82px;height:104px}
+.seat .backs{position:relative;z-index:4;height:52px;margin-top:-34px}
+.seat .backs img{position:absolute;left:50%;bottom:0;width:38px;height:54px;margin-left:-19px;transform-origin:50% 110%;border:2px solid #ffd76a;border-radius:5px;box-shadow:0 6px 12px #000}
+.seat .backs img:nth-child(1){transform:rotate(-26deg)}.seat .backs img:nth-child(2){transform:rotate(-13deg)}
+.seat .backs img:nth-child(3){transform:rotate(0)}.seat .backs img:nth-child(4){transform:rotate(13deg)}
+.seat .backs img:nth-child(5){transform:rotate(26deg)}
+.seat.west .backs{transform:rotate(10deg)}.seat.east .backs{transform:rotate(-10deg)}
+.trick{left:50%!important;top:auto!important;bottom:438px!important;transform:translateX(-50%)}
+.commentary{top:132px!important}
+@media(max-height:760px){.gametable{bottom:222px;height:380px}.gametable .top{height:290px}.trick{bottom:398px!important}}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -406,10 +435,21 @@ function exitToHome(){try{clearInterval(timerInt)}catch(e){}try{if(G)clearInterv
  try{titleAudio.pause();if(!titleAudio.src.endsWith('title-song.mp3'))titleAudio.src=A+'title-song.mp3'}catch(e){}
  show('home');if(musicOn.checked&&!songUserPaused)startSong();syncSongBtn()}
 window.addEventListener('popstate',()=>{if(G||!document.getElementById('game').classList.contains('hidden'))exitToHome()});
+
+function tableHTML(name){let n=name.toLowerCase(),h=0;for(let c of name)h=(h*31+c.charCodeAt(0))%997;
+let pal=[['#23232b','#111116','#c9a227'],['#2b1d12','#170d06','#d4af37'],['#10262a','#071316','#c9a227'],['#2a1020','#150812','#e6c15a'],['#12240f','#081206','#c9a227'],['#1c2340','#0a0e22','#d4af37'],['#33240d','#1a1205','#ffd76a'],['#262626','#101010','#c0c0c0']];
+if(n.includes('prison'))pal=[['#3a4048','#1c2026','#9aa3ad']];
+else if(n.includes('spa')||n.includes('caribbean')||n.includes('sydney'))pal=[['#12333a','#081a1e','#d4af37']];
+else if(n.includes('cigar')||n.includes('dining')||n.includes('lounge'))pal=[['#3a2110','#1d0f05','#d4af37']];
+else if(n.includes('champagne')||n.includes('dubai')||n.includes('vip'))pal=[['#3d2f0d','#1e1705','#ffd76a']];
+else if(n.includes('antarctic')||n.includes('lunar')||n.includes('iss')||n.includes('swiss'))pal=[['#26384a','#101c28','#d4af37']];
+else if(n.includes('moscow')||n.includes('rio')||n.includes('marrakech'))pal=[['#3a1016','#1c070b','#e6c15a']];
+let p=pal[h%pal.length],shape=h%3===0?'oct':h%3===1?'oval':'';
+return `<div class="gametable ${shape}" style="--t1:${p[0]};--t2:${p[1]};--rim:${p[2]};--ang:${h%160}deg"><div class="base"></div><div class="top"><div class="brand">♠ CUT THROAT<small>SPADES MASTERS</small></div></div></div>`}
 function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
-game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}portrait/${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>
+game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}portrait/${bg}.jpg)"><div class="shade"></div>${tableHTML(G.room.name)}<div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>
 ${PLAYERS.map((x,i)=>{let t=mpSeatType(i),remote=t==='remote',gid=MP.active?MP.seats[(i+MP.mySeat)%4]:null,photo=i===0?myImg():(remote&&MP.profiles&&MP.profiles[gid]),nm=i===0?'You':remote?'Player':x.name;let av=photo?`<div class="avatar2d"><div class="body"></div><img class="face" src="${photo}"></div>`:`<div class="avatar2d"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${A+x.img+'.jpg'}"></div>`;return `<div class="seat ${x.seat} ${G.turn===i?'turn':''}">${av}${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${nm}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`}).join('')}
-<img class="deckon" src="assets/ctm-card-back.jpg" alt=""><div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
+<div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
 <div class="handlabel">${G.phase==='bid'?'YOUR CARDS — swipe ← →':G.phase==='deal'?'Dealing…':'YOUR HAND — swipe ← →'}</div><div class="hand" id="handStrip">${G.hands[0].map((c,i)=>`<button class="hcard ${c.s===1||c.s===2?'red':''} ${G.phase==='play'&&G.turn===0&&legal(0).includes(c)?'playable':''}" ${G.phase!=='play'||G.turn!==0?'disabled':''} onpointerdown="tapX=event.clientX" onclick="humanPlay(event,${i})">${cardTxt(c)}<small>${['CLUBS','DIAMONDS','HEARTS','SPADES'][c.s]}</small></button>`).join('')}</div></div>`;let hs=document.getElementById('handStrip');if(hs&&G.handScroll)hs.scrollLeft=G.handScroll;if(hs)hs.onscroll=()=>{G.handScroll=hs.scrollLeft};let lb=document.getElementById('liveBox');if(lb&&!lb.srcObject&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(st=>{lb.srcObject=st}).catch(()=>{})}
 </script>
