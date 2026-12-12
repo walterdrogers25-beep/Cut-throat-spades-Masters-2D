@@ -270,6 +270,21 @@ h2{font-size:32px}
 .trick{left:50%!important;top:auto!important;bottom:438px!important;transform:translateX(-50%)}
 .commentary{top:132px!important}
 @media(max-height:760px){.gametable{bottom:222px;height:380px}.gametable .top{height:290px}.trick{bottom:398px!important}}
+
+/* Walter Dec12 audit fix: baked cards gone, LARGE gold name centered on each unique table, bigger seated players, music stops on leave */
+.gametable{display:none!important}
+.tablewrap{background-size:cover!important;background-position:center!important}
+.seat.north{top:24%!important;width:40%!important}
+.seat.north .avatar2d{width:158px!important;height:200px!important}
+.seat.west,.seat.east{top:40%!important;width:38%!important}
+.seat.west{left:-4%!important}.seat.east{right:-4%!important}
+.seat.west .avatar2d,.seat.east .avatar2d{width:178px!important;height:226px!important}
+.seat.south{bottom:300px!important;right:0!important;width:130px!important}
+.seat.south .avatar2d{width:112px!important;height:142px!important}
+.seat .backs{height:64px;margin-top:-44px}
+.seat .backs img{width:46px;height:66px;margin-left:-23px}
+.trick{top:55%!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:6}
+.commentary{top:128px!important}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -302,7 +317,9 @@ const ONYX=new Set(['Caribbean','Sydney','Dubai','Mumbai','Moscow','Grand Lobby'
 let songs=[];fetch(A+'songs.json').then(r=>r.json()).then(x=>songs=x).catch(()=>{});
 let tokens=+localStorage.getItem('ctsm_tokens')||3125;
 function saveTokens(){localStorage.setItem('ctsm_tokens',tokens);document.getElementById('tokens').textContent=tokens+' tokens'}saveTokens();
-function show(id){['home','club','tour','room','game','chat','settings','shop','trophy'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='trophy')records()}
+function killEmbeds(el){if(el)el.querySelectorAll('iframe').forEach(f=>{f.src='about:blank';f.remove()})}
+function stopAllAudio(){killEmbeds(document.getElementById('room'));killEmbeds(document.getElementById('game'));document.querySelectorAll('audio').forEach(a=>{try{a.pause()}catch(e){}});try{if(window._ctmAC)_ctmAC.suspend()}catch(e){}}
+function show(id){if(id!=='room')killEmbeds(document.getElementById('room'));if(id!=='home'){try{titleAudio.pause()}catch(e){}}['home','club','tour','room','game','chat','settings','shop','trophy'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='trophy')records()}
 function card(r,i,list){let lock=list==='tour'&&r.stage>tourUnlocked();let done=list==='tour'&&r.stage<tourUnlocked();let badge=list==='tour'?(lock?'<span class="badge">🔒 Locked</span>':done?'<span class="badge done">✓ Conquered</span>':'<span class="badge open">▶ Open</span>'):'<span class="badge open">▶ Enter</span>';return `<button class="card" onclick="openRoom('${list}',${i})"><img loading="lazy" class="art ${lock?'locked':''}" src="${A+r.img}.jpg" alt="${r.name}"><span class="stagechip">Stage ${r.stage}</span>${badge}<div class="meta"><div class="loc">${r.name}</div><div class="hostline"><img src="${hostImg(r.host)}" alt=""><span>Host<br><b>${r.host}</b></span><span class="entry">${r.entry?r.entry+' tokens':'Free'}</span></div></div></button>`}
 clubGrid.innerHTML=ROOMS.map((r,i)=>card(r,i,'club')).join('');tourGrid.innerHTML=TOURROOMS.map((r,i)=>card(r,i,'tour')).join('');
 const SONGALIAS={'Championship Arena':'World Championship Arena','World Tour Lounge':'Masters Bar'};function songFor(name){let n=SONGALIAS[name]||name;let s=songs.find(x=>x.room===n);return s?s.suno_url:''}
@@ -312,7 +329,7 @@ function tourUnlocked(){return +localStorage.getItem('ctsm_tour_unlocked')||1}
 function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];if(r.name==='Trophy Room'){show('trophy');return}let s=songFor(r.name);let lock=list==='tour'&&r.stage>tourUnlocked();room.innerHTML=`<img class="roomhero" src="${A}portrait/${r.img}.jpg"><div class="panel"><div class="hostrow"><img src="${hostImg(r.host)}"><div><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p></div></div>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit, including your created player.</p>':''}${lock?'<p>🔒 Win the stage before this one to unlock it.</p>':''}<div class="bar"><button class="gold" ${lock?'disabled':''} onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" ${lock?'disabled':''} onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${songEmbed(r.name)}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
 let songUserPaused=false,songStarted=false;
 function syncSongBtn(){songBtn.textContent=(titleAudio.paused?'▶ ':'⏸ ')+'Cutthroat at the Table'}
-function startSong(){if(songUserPaused||!musicOn.checked||!titleAudio.paused)return;let p=titleAudio.play();if(p)p.then(()=>{songStarted=true;syncSongBtn()}).catch(syncSongBtn)}
+function startSong(){if(songUserPaused||!musicOn.checked||!titleAudio.paused||document.getElementById('home').classList.contains('hidden'))return;let p=titleAudio.play();if(p)p.then(()=>{songStarted=true;syncSongBtn()}).catch(syncSongBtn)}
 function toggleSong(){if(titleAudio.paused){songUserPaused=false;musicOn.checked=true;startSong()}else{songUserPaused=true;titleAudio.pause()}syncSongBtn()}
 titleAudio.addEventListener('play',()=>{songStarted=true;syncSongBtn()});
 titleAudio.addEventListener('pause',syncSongBtn);
@@ -426,7 +443,7 @@ function zoom(p,c){modalShow(`<div class="zoom"><b>${PLAYERS[p].name} played</b>
 function modalShow(h){let m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="box">${h}</div>`}
 function closeModal(){let m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
 
-function exitToHome(){try{clearInterval(timerInt)}catch(e){}try{if(G)clearInterval(G.shufInt)}catch(e){}
+function exitToHome(){stopAllAudio();try{clearInterval(timerInt)}catch(e){}try{if(G)clearInterval(G.shufInt)}catch(e){}
  document.querySelectorAll('.service').forEach(e=>e.remove());
  let m=document.getElementById('modal');m.className='hidden';m.innerHTML='';
  let r=document.getElementById('ctmRafael');if(r)r.classList.remove('on');let h=document.getElementById('ctmHigh');if(h)h.classList.remove('on');
