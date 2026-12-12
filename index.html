@@ -52,6 +52,7 @@ main,section{flex:1 1 auto;min-height:0}
 .hcard::after,.pcard::after{content:'CTM';position:absolute;bottom:6px;left:0;right:0;font-size:16px;letter-spacing:5px;color:#c9a227;font-weight:bold}
 .hcard.red,.pcard.red{color:#ff6b7a;text-shadow:0 2px 0 #5c0010,0 0 14px rgba(255,80,100,.7)}
 .zoom .pcard::before{font-size:26px}.zoom .pcard::after{font-size:22px}
+.roomsong{margin:10px 0}.roomsong iframe{width:100%;height:150px;border:2px solid #c9a227;border-radius:14px;background:#000}
 </style></head><body>
 <header class="top"><div class="brand">♠ CUT THROAT SPADES MASTERS</div><div><button class="pill" onclick="show('chat')">Chat</button> <button class="pill" onclick="show('settings')">Settings</button> <span class="pill" id="tokens"></span></div></header>
 <main id="home">
@@ -86,9 +87,10 @@ function show(id){['home','club','tour','room','game','chat','settings','shop','
 function card(r,i,list){let lock=list==='tour'&&r.stage>tourUnlocked();let done=list==='tour'&&r.stage<tourUnlocked();return `<button class="card" onclick="openRoom('${list}',${i})"><img loading="lazy" class="${lock?'locked':''}" src="${A+r.img}.jpg"><div class="meta"><b>${r.name}</b><div class="small">Stage ${r.stage} · ${r.entry} tokens · Host ${r.host}${list==='tour'?(lock?' · 🔒 Locked':done?' · ✓ Conquered':' · Open'):''}</div></div></button>`}
 clubGrid.innerHTML=ROOMS.map((r,i)=>card(r,i,'club')).join('');tourGrid.innerHTML=TOURROOMS.map((r,i)=>card(r,i,'tour')).join('');
 const SONGALIAS={'Championship Arena':'World Championship Arena','World Tour Lounge':'Masters Bar'};function songFor(name){let n=SONGALIAS[name]||name;let s=songs.find(x=>x.room===n);return s?s.suno_url:''}
+function songEmbed(name){let u=songFor(name);if(!u)return '';let id=u.split('/').pop();return `<div class="roomsong"><b>♪ ${name} — room song</b><iframe src="https://suno.com/embed/${id}" allow="autoplay; encrypted-media" loading="eager" title="${name} room song"></iframe></div>`}
 function hostImg(h){return A+'portrait-'+h.toLowerCase().replace(/ /g,'-')+'.jpg'}
 function tourUnlocked(){return +localStorage.getItem('ctsm_tour_unlocked')||1}
-function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];if(r.name==='Trophy Room'){show('trophy');return}let s=songFor(r.name);let lock=list==='tour'&&r.stage>tourUnlocked();room.innerHTML=`<img class="roomhero" src="${A+r.img}.jpg"><div class="panel"><div class="hostrow"><img src="${hostImg(r.host)}"><div><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p></div></div>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit, including your created player.</p>':''}${lock?'<p>🔒 Win the stage before this one to unlock it.</p>':''}<div class="bar"><button class="gold" ${lock?'disabled':''} onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" ${lock?'disabled':''} onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${s?`<a class="ghost" href="${s}" target="_blank" rel="noopener">♪ Room Song</a>`:''}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
+function openRoom(list,i){let r=list==='club'?ROOMS[i]:TOURROOMS[i];if(r.name==='Trophy Room'){show('trophy');return}let s=songFor(r.name);let lock=list==='tour'&&r.stage>tourUnlocked();room.innerHTML=`<img class="roomhero" src="${A+r.img}.jpg"><div class="panel"><div class="hostrow"><img src="${hostImg(r.host)}"><div><h2>${r.name}</h2><p>Stage ${r.stage} · Entry ${r.entry} tokens · Host ${r.host}</p></div></div>${r.name==='Prison Day Room'?'<p>Stainless steel tables. No green felt. Every seated player in an orange jumpsuit, including your created player.</p>':''}${lock?'<p>🔒 Win the stage before this one to unlock it.</p>':''}<div class="bar"><button class="gold" ${lock?'disabled':''} onclick='startGame("solo",${JSON.stringify(r)})'>Take your seat — Solo</button><button class="gold" ${lock?'disabled':''} onclick='startGame("team",${JSON.stringify(r)})'>Team</button>${songEmbed(r.name)}<button class="ghost" onclick="show('${list}')">Back</button></div></div>`;show('room')}
 let songUserPaused=false,songStarted=false;
 function syncSongBtn(){songBtn.textContent=(titleAudio.paused?'▶ ':'⏸ ')+'Cutthroat at the Table'}
 function startSong(){if(songUserPaused||!musicOn.checked||!titleAudio.paused)return;let p=titleAudio.play();if(p)p.then(()=>{songStarted=true;syncSongBtn()}).catch(syncSongBtn)}
@@ -102,32 +104,63 @@ const SHOP=[['Rose',50],['Drink',100],['Flowers',150],['Butler Drinks',50],['Cig
 shopGrid.innerHTML=SHOP.map(x=>`<button class="ghost" onclick="buy('${x[0]}',${x[1]})"><b>${x[0]}</b><br>${x[1]} tokens</button>`).join('');
 function buy(n,p){if(tokens<p)return alert('Not enough tokens');tokens-=p;saveTokens();serviceWalk(n)}
 function serviceWalk(n){let img=n==='Massage'?'portrait-lena-vasquez':n.includes('Butler')||n==='Room Service'||n==='Cigars'?'portrait-andre-baptiste':'portrait-zora-bennett';let d=document.createElement('div');d.className='service';d.innerHTML=`<img src="${A}${img}.jpg"><div><b>${n}</b><br>Service at your table.</div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
-function sendChat(){let v=chatin.value.trim();if(!v)return;if(G&&G.mode==='team'&&(G.phase==='play'||G.phase==='bid')){chatlog.innerHTML+='<p><b>Club:</b> No teammate chat mid-hand in Team.</p>';return}chatlog.innerHTML+=`<p><b>You:</b> ${v.replace(/</g,'&lt;')}</p><p><b>Rafael:</b> Cutthroat game — we not for the weak.</p>`;chatin.value=''}
+function sendChat(){let v=chatin.value.trim();if(!v)return;if(G&&G.mode==='team'&&(G.phase==='play'||G.phase==='bid')){chatlog.innerHTML+='<p><b>Club:</b> No teammate chat mid-hand in Team.</p>';return}mpSend('chat',{from:'Player',text:v});chatlog.innerHTML+=`<p><b>You:</b> ${v.replace(/</g,'&lt;')}</p><p><b>Rafael:</b> Cutthroat game — we not for the weak.</p>`;chatin.value=''}
 function records(){let w=+localStorage.getItem('ctsm_wins')||0,g=JSON.parse(localStorage.getItem('ctsm_gifts')||'[]'),shame=JSON.parse(localStorage.getItem('ctsm_shame')||'[]');document.getElementById('records').innerHTML=`<h3 class="flash">★ HALL OF MASTERS ★</h3><p class="flash">YOU — ${w} wins</p><p>Darius Cole · Kenji Tanaka · Diego Fuentes</p><p>World Tour unlocked to Stage ${tourUnlocked()} of 23</p><p>Gifts won: ${g.length?g.join(', '):'none yet — winner wins a gift'}</p><h3>Wall of Shame</h3><p>${shame.length?shame.join('<br>'):'Egged players appear here.'}</p>`}
 vol.addEventListener('input',()=>titleAudio.volume=vol.value/100);titleAudio.volume=.85;
 function playSecond(){titleAudio.src=A+'second-song.mp3';songUserPaused=false;musicOn.checked=true;titleAudio.play().catch(()=>{})}
 function myImg(){return localStorage.getItem('ctsm_myphoto')||A+'ctm-card-back.jpg'}
 myPhotoPrev.src=myImg();
 photoUp.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=360;c.height=460;c.getContext('2d').drawImage(img,0,0,360,460);localStorage.setItem('ctsm_myphoto',c.toDataURL('image/jpeg',.82));myPhotoPrev.src=myImg();alert('Your created player is seated South.')};img.src=URL.createObjectURL(f)});
+
+// SUPABASE REALTIME — global rooms, many simultaneous 4-player tables, AI fills empty seats
+const SB_KEY='sb_publishable_mDWzc4n_67JBKHs2rFpSdg_ZaS6HekP';
+let myId=localStorage.getItem('ctsm_pid')||('p'+Math.random().toString(36).slice(2,10));localStorage.setItem('ctsm_pid',myId);
+let MP={ws:null,peers:{},active:false,host:false,mySeat:0,seats:[],topic:'',tableNo:0,pendingDeck:null};
+function mpSend(event,payload){if(MP.ws&&MP.ws.readyState===1)MP.ws.send(JSON.stringify({topic:MP.topic,event:'broadcast',payload:{type:'broadcast',event,payload},ref:String(Date.now())}))}
+function mpJoin(room,mode,done){MP.topic='realtime:ctsm-'+room.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+mode;MP.peers={};MP.active=false;
+ try{MP.ws=new WebSocket('wss://tsymtakfrwqpgqdzuptx.supabase.co/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0')}catch(e){return done()}
+ let joined=false;MP.ws.onopen=()=>MP.ws.send(JSON.stringify({topic:MP.topic,event:'phx_join',payload:{config:{broadcast:{self:true},presence:{key:myId}}},ref:'1'}));
+ MP.ws.onmessage=e=>{let m=JSON.parse(e.data);
+  if(m.event==='phx_reply'&&m.payload.status==='ok'&&!joined){joined=true;MP.ws.send(JSON.stringify({topic:MP.topic,event:'presence',payload:{type:'presence',event:'track',payload:{id:myId,at:Date.now()}},ref:'2'}));setTimeout(done,3000)}
+  if(m.event==='presence_state'){Object.keys(m.payload).forEach(k=>MP.peers[k]=1)}
+  if(m.event==='presence_diff'){Object.keys(m.payload.joins||{}).forEach(k=>MP.peers[k]=1);Object.keys(m.payload.leaves||{}).forEach(k=>delete MP.peers[k])}
+  if(m.event==='broadcast'){let ev=m.payload.event,pl=m.payload.payload;if(ev==='table')mpTable(pl);if(ev==='action')mpAction(pl);if(ev==='chat')chatlog.innerHTML+='<p><b>'+String(pl.from).replace(/</g,'')+':</b> '+String(pl.text).replace(/</g,'&lt;')+'</p>'}};
+ MP.ws.onerror=()=>{if(!joined)done()};setTimeout(()=>{if(!joined)done()},6000)}
+function mpLobby(mode,room){modalShow('<h2>'+room.name+'</h2><p>Finding players worldwide…<br>4 seats mandatory — competitive AI fills empty seats. Many tables play this same room at once.</p>');show('game');
+ mpJoin(room,mode,()=>{let ids=Object.keys(MP.peers);if(!ids.includes(myId))ids.push(myId);ids.sort();
+  if(ids.length<2){closeModal();newHand();return} // solo vs AI, existing flow
+  if(ids[0]===myId){let seats=ids.slice(0,4);while(seats.length<4)seats.push('AI');MP.host=true;MP.active=true;MP.mySeat=0;MP.seats=seats;mpSend('table',{seats,deck:deck(),dealer:3,mode});mpStartHand(deck(),3)}
+  else modalShow('<h2>'+room.name+'</h2><p>Players found — seating your table… AI fills empty seats.</p>')})}
+function mpTable(pl){if(MP.active||!pl.seats.includes(myId))return;MP.active=true;MP.host=false;MP.seats=pl.seats;MP.mySeat=pl.seats.indexOf(myId);mpStartHand(pl.deck,pl.dealer)}
+function mpStartHand(d,dealer){G.handNo++;G.dealer=(dealer+3)%4;G.bids=[null,null,null,null];G.teamBids=[null,null];G.books=[0,0,0,0];G.trick=[];G.leader=(G.dealer+3)%4;G.turn=G.leader;G.history=[];G.renigCalled=false;G.hands=[[],[],[],[]];
+ for(let g=0;g<4;g++){let local=(g-MP.mySeat+4)%4;G.hands[local]=d.filter((c,i)=>i%4===g)}G.hands.forEach(h=>sortHand(h));G.handScroll=0;closeModal();bidding()}
+function mpSeatType(local){if(!MP.active)return local===0?'me':'ai';let g=(local+MP.mySeat)%4;return MP.seats[g]===myId?'me':MP.seats[g]==='AI'?'ai':'remote'}
+function mpAction(pl){if(!MP.active||pl.from===myId)return;let local=(pl.seat-MP.mySeat+4)%4;
+ if(pl.kind==='bid'){if(G.mode==='team'&&pl.teamBid!=null)G.teamBids[local%2]=pl.teamBid;G.bids[local]=pl.bid;G.bidIdx++;if(MP.active)mpSend('action',{kind:'bid',from:myId,seat:MP.mySeat,bid:G.bids[0],teamBid:G.mode==='team'?G.teamBids[0]:null});nextBid()}
+ if(pl.kind==='play'){let c=G.hands[local].find(x=>x.s===pl.card.s&&x.v===pl.card.v);if(c)playCard(local,c,true)}
+ if(pl.kind==='newhand'){mpStartHand(pl.deck,pl.dealer)}}
+
 // GAME
 const PLAYERS=[{name:'You',seat:'south',img:'ctm-card-back'},{name:'Kenji Tanaka',seat:'west',img:'kenji-tanaka-seated-west'},{name:'Darius Cole',seat:'north',img:'darius-cole-seated-north'},{name:'Diego Fuentes',seat:'east',img:'diego-fuentes-seated-east'}];
-let G=null,timerInt=null;
-function startGame(mode,room){if(tokens<room.entry)return alert('Not enough tokens for this stage');tokens-=room.entry;saveTokens();G={mode,room,scores:mode==='team'?[0,0]:[0,0,0,0],handNo:0,dealer:3,fails:[0,0],tour:TOURROOMS.some(r=>r.name===room.name)};show('game');newHand()}
+let G=null,timerInt=null;let sortMode=localStorage.getItem('ctsm_sort')||'suit';
+function sortHand(h){let suitOrder=[3,2,1,0];if(sortMode==='rank')h.sort((a,b)=>b.v-a.v||suitOrder.indexOf(a.s)-suitOrder.indexOf(b.s));else h.sort((a,b)=>suitOrder.indexOf(a.s)-suitOrder.indexOf(b.s)||b.v-a.v);return h}
+function toggleSort(){sortMode=sortMode==='suit'?'rank':'suit';localStorage.setItem('ctsm_sort',sortMode);if(G){sortHand(G.hands[0]);G.handScroll=0;renderGame()}}
+function startGame(mode,room){if(tokens<room.entry)return alert('Not enough tokens for this stage');tokens-=room.entry;saveTokens();G={mode,room,scores:mode==='team'?[0,0]:[0,0,0,0],handNo:0,dealer:3,fails:[0,0],tour:TOURROOMS.some(r=>r.name===room.name)};show('game');mpLobby(mode,room)}
 function deck(){let d=[];for(let s=0;s<4;s++)for(let v=2;v<=14;v++)d.push({s,v});for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 function newHand(){G.handNo++;G.dealer=(G.dealer+3)%4;G.deck=deck();G.hands=[[],[],[],[]];G.bids=[null,null,null,null];G.teamBids=[null,null];G.books=[0,0,0,0];G.trick=[];G.leader=(G.dealer+3)%4;G.turn=G.leader;G.history=[];G.phase='deal';G.renigCalled=false;renderGame();ritual()}
 function ritual(){let cutter=(G.dealer+1)%4;G.cutter=cutter;modalShow(`<h2>Dealing Ritual</h2><p>${PLAYERS[G.dealer].name} deals counterclockwise. ${PLAYERS[cutter].name}, behind the dealer, cuts.</p><img class="dealcard" src="${A}ctm-card-back.jpg"><p>Visible shuffle… <b id="shuf">10</b>s</p><label>Cut meter 1–51: <b id="cutv">26</b><input type="range" min="1" max="51" value="26" id="cut" oninput="cutv.textContent=this.value"></label><div class="bar"><button class="gold" onclick="stopShuffle()">STOP — cut & deal</button></div>`);let n=10;clearInterval(G.shufInt);G.shufInt=setInterval(()=>{n--;let e=document.getElementById('shuf');if(e)e.textContent=n;if(n<=0)stopShuffle()},1000)}
-function stopShuffle(){clearInterval(G.shufInt);let cut=+(document.getElementById('cut')?.value||26);G.deck=G.deck.slice(cut).concat(G.deck.slice(0,cut));let order=[],p=G.leader;for(let i=0;i<52;i++){order.push(p);p=(p+3)%4}let i=0;let iv=setInterval(()=>{let who=order[i];G.hands[who].push(G.deck[i]);i++;modalShow(`<h2>Dealing counterclockwise</h2><img class="dealcard" src="${A}ctm-card-back.jpg"><p>${PLAYERS[who].name} receives a card · ${i}/52</p>`);renderGame();if(i>=52){clearInterval(iv);G.hands.forEach(h=>h.sort((a,b)=>a.s-b.s||b.v-a.v));closeModal();bidding()}},45)}
+function stopShuffle(){clearInterval(G.shufInt);let cut=+(document.getElementById('cut')?.value||26);G.deck=G.deck.slice(cut).concat(G.deck.slice(0,cut));let order=[],p=G.leader;for(let i=0;i<52;i++){order.push(p);p=(p+3)%4}let i=0;let iv=setInterval(()=>{let who=order[i];G.hands[who].push(G.deck[i]);i++;modalShow(`<h2>Dealing counterclockwise</h2><img class="dealcard" src="${A}ctm-card-back.jpg"><p>${PLAYERS[who].name} receives a card · ${i}/52</p>`);renderGame();if(i>=52){clearInterval(iv);G.hands.forEach(h=>sortHand(h));G.handScroll=0;closeModal();bidding()}},45)}
 function aiBid(p){let h=G.hands[p],est=0;h.forEach(c=>{if(c.s===3&&c.v>=11)est+=1;else if(c.s===3)est+=.45;else if(c.v===14)est+=.9;else if(c.v===13)est+=.55});return Math.max(3,Math.min(10,Math.round(est)))}
 function bidding(){G.phase='bid';G.bidOrder=[0,1,2,3].map(i=>(G.leader+i)%4);G.bidIdx=0;renderGame();nextBid()}
 function nextBid(){if(G.bidIdx>=4){if(G.mode==='team'&&G.teamBids[0]===10&&G.teamBids[1]===10){modalShow('<h2>Both teams bid 10 — redeal</h2><button class="gold" onclick="closeModal();newHand()">Redeal</button>');return}G.phase='play';G.turn=G.leader;renderGame();maybeAI();return}
 let p=G.bidOrder[G.bidIdx];
 if(G.mode==='team'){let team=p%2,second=G.bidOrder.filter(x=>x%2===team)[1]===p;
- if(p===0){renderGame();bidPrompt(second,second?Math.max(4,(G.bids[2]||0)+1):3);return}
+ if(mpSeatType(p)==='remote'){renderGame();return} if(p===0){renderGame();bidPrompt(second,second?Math.max(4,(G.bids[2]||0)+1):3);return}
  if(second){let partner=G.bids[(p+2)%4]||3;G.teamBids[team]=Math.max(4,partner+aiBid(p)-1);G.bids[p]=G.teamBids[team]-partner}
  else G.bids[p]=aiBid(p);
- G.bidIdx++;renderGame();setTimeout(nextBid,450);return}
-if(p===0){renderGame();bidPrompt(false,3);return}
-G.bids[p]=aiBid(p);G.bidIdx++;renderGame();setTimeout(nextBid,450)}
+ G.bidIdx++;if(MP.active&&MP.host)mpSend('action',{kind:'bid',from:myId,seat:(p+MP.mySeat)%4,bid:G.bids[p],teamBid:G.mode==='team'?G.teamBids[p%2]:null});renderGame();setTimeout(nextBid,450);return}
+if(mpSeatType(p)==='remote'){renderGame();return} if(p===0){renderGame();bidPrompt(false,3);return}
+G.bids[p]=aiBid(p);G.bidIdx++;if(MP.active&&MP.host)mpSend('action',{kind:'bid',from:myId,seat:(p+MP.mySeat)%4,bid:G.bids[p]});renderGame();setTimeout(nextBid,450)}
 function bidPrompt(team,min){G.phase='bid';renderGame();let second=G.mode==='team';let m=document.getElementById('modal');m.className='bidsheet';m.innerHTML=`<h2>${G.mode==='team'?(G.bidOrder.filter(x=>x%2===0)[1]===0?'Combined Team Bid — state the TOTAL':'Your Bid (Darius states the total)'):'Your Bid'} — <span id="bt">15</span>s</h2><p>Your cards are below — swipe side to side to see all 13.${G.mode==='team'&&G.bids[2]?' Darius bid '+G.bids[2]+'.':''} Minimum ${min}. No nil.${G.mode==='solo'?' Made 7+ pays bid ×20.':' Combined 10+ doubles.'}</p><div class="bidrow">${Array.from({length:14-min},(_,i)=>i+min).map(n=>`<button class="gold" onclick="setBid(${n})">${n}</button>`).join('')}</div>`;startTimer('bt',()=>setBid(min))}
 function setBid(n){clearInterval(timerInt);closeModal();if(G.mode==='team'){let second=G.bidOrder.filter(x=>x%2===0)[1]===0;if(second){G.teamBids[0]=n;G.bids[0]=n-(G.bids[2]||0)}else G.bids[0]=n}else G.bids[0]=n;G.bidIdx++;nextBid()}
 function legal(p){let h=G.hands[p];if(!G.trick.length)return h;let led=G.trick[0].card.s,f=h.filter(c=>c.s===led);return f.length?f:h} // MUST follow suit if held; spade cut only when void in led suit
@@ -136,7 +169,7 @@ function aiCard(p){let L=legal(p);
  let led=G.trick[0]?.card.s;
  let sorted=[...L].sort((a,b)=>a.v-b.v);
  let highMan=G.mode==='solo'?G.scores.indexOf(Math.max(...G.scores)):-1;
- let stage=G.room.stage||1;
+ let stage=(G.room.stage||1)+Math.min(10,+localStorage.getItem('ctsm_wins')||0);
  if(!G.trick.length){
    // push a suit the high man / a cutter has shown void in
    let voids={};G.history.forEach(h=>{if(h.card.s!==h.led){voids[h.p]=voids[h.p]||new Set();voids[h.p].add(h.led)}});
@@ -156,11 +189,11 @@ function aiCard(p){let L=legal(p);
  return sorted.find(c=>c.s!==3)||sorted[0]}
 function beats(c,w,led){if(c.s===3&&w.s!==3)return true;if(c.s!==w.s)return false;return c.v>w.v}
 function currentWinner(){let led=G.trick[0].card.s,w=G.trick[0];G.trick.forEach(t=>{if(beats(t.card,w.card,led))w=t});return w.p}
-function maybeAI(){if(!G||G.hands.every(h=>!h.length))return;if(G.turn!==0)setTimeout(()=>{if(G&&G.turn!==0)playCard(G.turn,aiCard(G.turn))},650);else startPlayTimer()}
+function maybeAI(){if(!G||G.hands.every(h=>!h.length))return;if(G.turn===0)return startPlayTimer();if(MP.active&&!MP.host)return; /* host drives AI + broadcasts */ setTimeout(()=>{if(G&&G.turn!==0){let c=aiCard(G.turn);if(MP.active)mpSend('action',{kind:'play',from:myId,seat:(G.turn+MP.mySeat)%4,card:c});playCard(G.turn,c)}},650)}
 function startPlayTimer(){renderGame();startTimer('pt',()=>{let L=legal(0);let led=G.trick[0]?.card.s;let c=L.filter(x=>x.s===led).sort((a,b)=>a.v-b.v)[0]||[...L].sort((a,b)=>a.v-b.v)[0];playCard(0,c)})}
 function startTimer(id,fn){clearInterval(timerInt);let n=15;timerInt=setInterval(()=>{n--;let e=document.getElementById(id);if(e)e.textContent=n;if(n<=0){clearInterval(timerInt);fn()}},1000)}
 function playCard(p,card){clearInterval(timerInt);let before=[...G.hands[p]];G.hands[p]=G.hands[p].filter(c=>c!==card);G.trick.push({p,card});G.history.push({p,card,led:G.trick[0].card.s,before});zoom(p,card);renderGame();setTimeout(()=>{closeModal();if(G.trick.length===4){let w=currentWinner();G.books[w]++;G.leader=w;G.turn=w;G.trick=[];renderGame();if(G.hands.every(h=>!h.length))return scoreHand();maybeAI()}else{G.turn=(p+3)%4;renderGame();maybeAI()}},1150)}
-let tapX=null;function humanPlay(ev,i){if(ev&&tapX!==null&&Math.abs(ev.clientX-tapX)>12)return;if(!G||G.phase!=='play'||G.turn!==0)return;let c=G.hands[0][i];if(!legal(0).includes(c))return alert('Follow suit — you hold the led suit. Cut only when void.');playCard(0,c)}
+let tapX=null;function humanPlay(ev,i){if(ev&&tapX!==null&&Math.abs(ev.clientX-tapX)>12)return;if(!G||G.phase!=='play'||G.turn!==0)return;let c=G.hands[0][i];if(!legal(0).includes(c))return alert('Follow suit — you hold the led suit. Cut only when void.');if(MP.active)mpSend('action',{kind:'play',from:myId,seat:MP.mySeat,card:c});playCard(0,c)}
 function renig(){if(G.renigCalled)return alert('Renig already called this hand.');let bad=G.history.find(h=>h.p!==0&&h.card.s!==h.led&&h.before.some(c=>c.s===h.led))||G.history.find((h,i)=>h.p!==0&&h.card.s!==h.led&&G.history.slice(i+1).some(x=>x.p===h.p&&x.card.s===h.led)); // incl spade cut while holding led suit + cut-then-play-suitG.renigCalled=true;
 if(bad){if(G.mode==='team')G.scores[bad.p%2]-=40;else G.scores[bad.p]-=40;alert('RENIG! '+PLAYERS[bad.p].name+' — minus 4 books (−40).')}
 else{if(G.mode==='team')G.scores[0]-=40;else G.scores[0]-=40;alert('False call — minus 4 books (−40) to you. AI never reneges.')}
@@ -173,7 +206,7 @@ function zoom(p,c){modalShow(`<div class="zoom"><b>${PLAYERS[p].name} played</b>
 function modalShow(h){let m=document.getElementById('modal');m.className='modal';m.innerHTML=`<div class="box">${h}</div>`}
 function closeModal(){let m=document.getElementById('modal');m.className='hidden';m.innerHTML=''}
 function renderGame(){if(!G)return;let bg=G.room.name==='Main Game Room'?'main-game-room-portrait':G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
-game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="show('home')">Leave</button></div></div><div class="felt"></div>
+game.innerHTML=`<div class="tablewrap" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="show('home')">Leave</button></div></div><div class="felt"></div>
 ${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${i===0?myImg():A+x.img+'.jpg'}">${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
 <div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
