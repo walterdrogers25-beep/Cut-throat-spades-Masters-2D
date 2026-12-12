@@ -158,6 +158,21 @@ button:focus-visible,input:focus-visible{outline:3px solid #f7d774;outline-offse
 #club .card .badge,#tour .card .badge{top:14px;right:14px;padding:11px 17px;font-size:18px}
 #club .card .stagechip,#tour .card .stagechip{top:14px;left:14px;padding:11px 17px;font-size:18px}
 @media(max-width:520px){#club .card,#tour .card{min-height:400px}#club .card>img.art,#tour .card>img.art{height:400px}#club .card .loc,#tour .card .loc{font-size:36px}}
+
+/* 2D avatars seated at actual table chairs — Walter Dec12 */
+.seat{pointer-events:none}
+.seat .avatar2d{position:relative;margin:0 auto;width:118px;height:150px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.85))}
+.seat .avatar2d:before{content:'';position:absolute;left:8%;right:8%;bottom:-4px;height:34px;border-radius:50%;background:radial-gradient(ellipse,#3a2410,#120a04 70%);border:2px solid #8a6a14;box-shadow:0 10px 18px #000}
+.seat .avatar2d>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:top center;border:0!important;border-radius:46% 46% 18px 18px/38% 38% 18px 18px;box-shadow:none!important;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.seat .avatar2d .body{position:absolute;left:14%;right:14%;bottom:0;height:58%;border-radius:46% 46% 14px 14px;background:linear-gradient(160deg,#2b2b33,#0c0c12 65%);border:2px solid #c9a227;box-shadow:inset 0 0 0 3px #000}
+.seat .avatar2d .body:before{content:'♠';position:absolute;inset:34% 0 auto;text-align:center;color:#ffd76a;font-size:26px}
+.seat .avatar2d .face{position:absolute;left:24%;right:24%;top:0;height:52%;object-fit:cover;object-position:top;border-radius:50%;border:3px solid #ffd76a;box-shadow:0 8px 18px #000}
+.seat.north{top:13%!important}.seat.north .avatar2d{width:104px;height:132px}
+.seat.west{top:34%!important;left:-1%}.seat.east{top:34%!important;right:-1%}
+.seat.south{bottom:292px;right:2px;width:118px}.seat.south .avatar2d{width:96px;height:122px}
+.seat .nm{position:relative;z-index:2;margin-top:-8px}
+.seat.turn .avatar2d{filter:drop-shadow(0 0 18px #ffd76a)}
+.tablewrap.onyx .seat.north{top:16%!important}.tablewrap.onyx .seat.west,.tablewrap.onyx .seat.east{top:37%!important}
 </style></head><body>
 <div id="ctmSplash" role="dialog" aria-label="Welcome"><div><div style="font-size:54px">♠</div><h1>CUT THROAT<br>SPADES MASTERS</h1><p>Set the high man. No nil. No bags. AI never reneges.</p><button class="gold" style="min-height:56px;font-size:20px" onclick="ctmEnter()">Take Your Seat</button></div></div>
 <div id="ctmRafael" aria-live="polite"></div><div id="ctmHigh"></div>
@@ -217,7 +232,8 @@ vol.addEventListener('input',()=>titleAudio.volume=vol.value/100);titleAudio.vol
 function playSecond(){titleAudio.src=A+'second-song.mp3';songUserPaused=false;musicOn.checked=true;titleAudio.play().catch(()=>{})}
 function myImg(){return localStorage.getItem('ctsm_myphoto')||A+'ctm-card-back.jpg'}
 myPhotoPrev.src=myImg();
-photoUp.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=360;c.height=460;c.getContext('2d').drawImage(img,0,0,360,460);localStorage.setItem('ctsm_myphoto',c.toDataURL('image/jpeg',.82));myPhotoPrev.src=myImg();alert('Your created player is seated South.')};img.src=URL.createObjectURL(f)});
+photoUp.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=240;c.height=300;let x=c.getContext('2d'),sc=Math.max(240/img.width,300/img.height);x.drawImage(img,(240-img.width*sc)/2,0,img.width*sc,img.height*sc);localStorage.setItem('ctsm_myphoto',c.toDataURL('image/jpeg',.8));myPhotoPrev.src=myImg();saveAvatarProfile();if(G)renderGame();alert('Your 2D avatar is seated at the table, South.')};img.src=URL.createObjectURL(f)});
+function saveAvatarProfile(){try{fetch('https://tsymtakfrwqpgqdzuptx.supabase.co/rest/v1/ctsm_profiles',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:myId,name:'Player',avatar:myImg()})}).catch(()=>{})}catch(e){}}
 
 // SUPABASE REALTIME — global rooms, many simultaneous 4-player tables, AI fills empty seats
 const SB_KEY='sb_publishable_mDWzc4n_67JBKHs2rFpSdg_ZaS6HekP';
@@ -228,17 +244,17 @@ function mpJoin(room,mode,done){MP.topic='realtime:ctsm-'+room.name.toLowerCase(
  try{MP.ws=new WebSocket('wss://tsymtakfrwqpgqdzuptx.supabase.co/realtime/v1/websocket?apikey='+SB_KEY+'&vsn=1.0.0')}catch(e){return done()}
  let joined=false;MP.ws.onopen=()=>MP.ws.send(JSON.stringify({topic:MP.topic,event:'phx_join',payload:{config:{broadcast:{self:true},presence:{key:myId}}},ref:'1'}));
  MP.ws.onmessage=e=>{let m=JSON.parse(e.data);
-  if(m.event==='phx_reply'&&m.payload.status==='ok'&&!joined){joined=true;MP.ws.send(JSON.stringify({topic:MP.topic,event:'presence',payload:{type:'presence',event:'track',payload:{id:myId,at:Date.now()}},ref:'2'}));setTimeout(done,3000)}
-  if(m.event==='presence_state'){Object.keys(m.payload).forEach(k=>MP.peers[k]=1)}
-  if(m.event==='presence_diff'){Object.keys(m.payload.joins||{}).forEach(k=>MP.peers[k]=1);Object.keys(m.payload.leaves||{}).forEach(k=>delete MP.peers[k])}
+  if(m.event==='phx_reply'&&m.payload.status==='ok'&&!joined){joined=true;MP.ws.send(JSON.stringify({topic:MP.topic,event:'presence',payload:{type:'presence',event:'track',payload:{id:myId,at:Date.now(),avatar:myImg()}},ref:'2'}));setTimeout(done,3000)}
+  if(m.event==='presence_state'){Object.entries(m.payload).forEach(([k,v])=>MP.peers[k]=(v&&v[0]&&v[0].avatar)||1)}
+  if(m.event==='presence_diff'){Object.entries(m.payload.joins||{}).forEach(([k,v])=>MP.peers[k]=(v&&v.metas&&v.metas[0]&&v.metas[0].avatar)||1);Object.keys(m.payload.leaves||{}).forEach(k=>delete MP.peers[k])}
   if(m.event==='broadcast'){let ev=m.payload.event,pl=m.payload.payload;if(ev==='table')mpTable(pl);if(ev==='action')mpAction(pl);if(ev==='chat')chatlog.innerHTML+='<p><b>'+String(pl.from).replace(/</g,'')+':</b> '+String(pl.text).replace(/</g,'&lt;')+'</p>'}};
  MP.ws.onerror=()=>{if(!joined)done()};setTimeout(()=>{if(!joined)done()},6000)}
 function mpLobby(mode,room){modalShow('<h2>'+room.name+'</h2><p>Finding players worldwide…<br>4 seats mandatory — competitive AI fills empty seats. Many tables play this same room at once.</p>');show('game');
  mpJoin(room,mode,()=>{let ids=Object.keys(MP.peers);if(!ids.includes(myId))ids.push(myId);ids.sort();
   if(ids.length<2){closeModal();newHand();return} // solo vs AI, existing flow
-  if(ids[0]===myId){let seats=ids.slice(0,4);while(seats.length<4)seats.push('AI');MP.host=true;MP.active=true;MP.mySeat=0;MP.seats=seats;mpSend('table',{seats,deck:deck(),dealer:3,mode});mpStartHand(deck(),3)}
+  if(ids[0]===myId){let seats=ids.slice(0,4);while(seats.length<4)seats.push('AI');MP.host=true;MP.active=true;MP.mySeat=0;MP.seats=seats;MP.profiles=Object.fromEntries(seats.map(id=>[id,id===myId?myImg():(MP.peers[id]||null)]));mpSend('table',{seats,profiles:Object.fromEntries(seats.map(id=>[id,id===myId?myImg():(MP.peers[id]||null)])),deck:deck(),dealer:3,mode});mpStartHand(deck(),3)}
   else modalShow('<h2>'+room.name+'</h2><p>Players found — seating your table… AI fills empty seats.</p>')})}
-function mpTable(pl){if(MP.active||!pl.seats.includes(myId))return;MP.active=true;MP.host=false;MP.seats=pl.seats;MP.mySeat=pl.seats.indexOf(myId);mpStartHand(pl.deck,pl.dealer)}
+function mpTable(pl){if(MP.active||!pl.seats.includes(myId))return;MP.active=true;MP.host=false;MP.seats=pl.seats;MP.profiles=pl.profiles||{};MP.mySeat=pl.seats.indexOf(myId);mpStartHand(pl.deck,pl.dealer)}
 function mpStartHand(d,dealer){G.handNo++;G.dealer=(dealer+3)%4;G.bids=[null,null,null,null];G.teamBids=[null,null];G.books=[0,0,0,0];G.trick=[];G.leader=(G.dealer+3)%4;G.turn=G.leader;G.history=[];G.renigCalled=false;G.hands=[[],[],[],[]];
  for(let g=0;g<4;g++){let local=(g-MP.mySeat+4)%4;G.hands[local]=d.filter((c,i)=>i%4===g)}G.hands.forEach(h=>sortHand(h));G.handScroll=0;closeModal();bidding()}
 function mpSeatType(local){if(!MP.active)return local===0?'me':'ai';let g=(local+MP.mySeat)%4;return MP.seats[g]===myId?'me':MP.seats[g]==='AI'?'ai':'remote'}
@@ -324,7 +340,7 @@ function exitToHome(){try{clearInterval(timerInt)}catch(e){}try{if(G)clearInterv
 window.addEventListener('popstate',()=>{if(G||!document.getElementById('game').classList.contains('hidden'))exitToHome()});
 function renderGame(){if(!G)return;let bg=G.room.img;let score=G.mode==='team'?`Your Team ${G.scores[0]} · Opp ${G.scores[1]}`:PLAYERS.map((x,i)=>x.name.split(' ')[0]+' '+G.scores[i]).join(' · ');
 game.innerHTML=`<div class="tablewrap ${ONYX.has(G.room.name)?'onyx':''}" style="background-image:url(${A}${bg}.jpg)"><div class="shade"></div><div class="status"><div><b>${G.room.name}</b><br>${G.mode.toUpperCase()} · Hand ${G.handNo} · ${score}</div><div>⏱ <span id="pt">15</span>s<br><button class="pill" onclick="toggleSort()" title="Switch card order">⇅ ${sortMode==='suit'?'Suit·♠first':'Rank'}</button> <button class="pill" onclick="renig()">RENIG</button> <button class="pill" onclick="show('shop')">Gifts</button> <button class="pill" onclick="serviceWalk('Butler Drinks')">Butler</button> <button class="pill" onclick="exitToHome()">Leave</button></div></div>${ONYX.has(G.room.name)?'':`<img class="actualtable ${G.room.name==='Prison Day Room'?'prison':''}" src="assets/actual-onyx-table.png" alt="">`}
-${PLAYERS.map((x,i)=>`<div class="seat ${x.seat}"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${i===0?myImg():A+x.img+'.jpg'}">${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${x.name}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`).join('')}
+${PLAYERS.map((x,i)=>{let t=mpSeatType(i),remote=t==='remote',gid=MP.active?MP.seats[(i+MP.mySeat)%4]:null,photo=i===0?myImg():(remote&&MP.profiles&&MP.profiles[gid]),nm=i===0?'You':remote?'Player':x.name;let av=photo?`<div class="avatar2d"><div class="body"></div><img class="face" src="${photo}"></div>`:`<div class="avatar2d"><img class="${G.room.name==='Prison Day Room'?'jumpsuit':''}" src="${A+x.img+'.jpg'}"></div>`;return `<div class="seat ${x.seat} ${G.turn===i?'turn':''}">${av}${i!==0?`<div class="backs">${'<img src="assets/ctm-card-back.jpg">'.repeat(Math.min(G.hands[i].length,5))}</div>`:''}<div class="nm">${nm}${i===0?' · SOUTH':''}<br>Bid ${G.bids[i]??'—'} · Books ${G.books[i]} ${G.turn===i?'· TURN':''}</div></div>`}).join('')}
 <img class="deckon" src="assets/ctm-card-back.jpg" alt=""><div class="trick">${G.trick.map(t=>`<div style="text-align:center"><div class="pcard ${t.card.s===1||t.card.s===2?'red':''}">${cardTxt(t.card)}</div><div class="small" style="background:rgba(0,0,0,.8);border-radius:6px">${PLAYERS[t.p].name.split(' ')[0]}</div></div>`).join('')}</div>${liveVideo.checked?'<video class="livebox" id="liveBox" autoplay muted playsinline></video>':''}
 <div class="commentary"><img src="${A}rafael-torres-commentator.jpg"><div><b>Rafael Torres</b><br><span class="small">${G.turn===0?'Your turn — play a card.':'Cutthroat game, we not for the weak.'}</span></div></div>
 <div class="handlabel">${G.phase==='bid'?'YOUR CARDS — swipe ← →':G.phase==='deal'?'Dealing…':'YOUR HAND — swipe ← →'}</div><div class="hand" id="handStrip">${G.hands[0].map((c,i)=>`<button class="hcard ${c.s===1||c.s===2?'red':''} ${G.phase==='play'&&G.turn===0&&legal(0).includes(c)?'playable':''}" ${G.phase!=='play'||G.turn!==0?'disabled':''} onpointerdown="tapX=event.clientX" onclick="humanPlay(event,${i})">${cardTxt(c)}<small>${['CLUBS','DIAMONDS','HEARTS','SPADES'][c.s]}</small></button>`).join('')}</div></div>`;let hs=document.getElementById('handStrip');if(hs&&G.handScroll)hs.scrollLeft=G.handScroll;if(hs)hs.onscroll=()=>{G.handScroll=hs.scrollLeft};let lb=document.getElementById('liveBox');if(lb&&!lb.srcObject&&navigator.mediaDevices)navigator.mediaDevices.getUserMedia({video:true}).then(st=>{lb.srcObject=st}).catch(()=>{})}
